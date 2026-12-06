@@ -1,0 +1,21 @@
+# MkDocs build output
+site/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
