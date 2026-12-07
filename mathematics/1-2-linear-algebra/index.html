@@ -1,0 +1,1914 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source, hands-on quantum computing course built for Python programmers.">
+      
+      
+      
+        <link rel="canonical" href="https://kowshik-sainath.github.io/quantum-academy/mathematics/1-2-linear-algebra/">
+      
+      
+        <link rel="prev" href="../1-1-complex-numbers/">
+      
+      
+        <link rel="next" href="../1-3-probability-born-rule/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1.2 Linear Algebra for Qubits - Quantum Computing Academy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/widgets.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lesson-12-linear-algebra-states-gates-and-multi-qubit-spaces" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum Computing Academy" class="md-header__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Computing Academy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.2 Linear Algebra for Qubits
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum Computing Academy" class="md-nav__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum Computing Academy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/how-to-use-this-course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Use This Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/module-0-orientation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0: Orientation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mathematics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-1-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-1-complex-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Complex Numbers & Phase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Linear Algebra for Qubits
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Linear Algebra for Qubits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-dirac-notation-kets-bras-and-normalized-state-vectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Dirac Notation: Kets, Bras, and Normalized State Vectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-inner-product-vs-outer-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Inner Product vs. Outer Product
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-matrices-as-space-transformations-operator-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Matrices as Space Transformations &amp; Operator Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Matrices as Space Transformations &amp; Operator Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-22-matrix-unitarity-playground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: 2×2 Matrix &amp; Unitarity Playground
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-eigenvalues-eigenvectors-the-spectral-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Eigenvalues, Eigenvectors &amp; The Spectral Theorem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tensor-products-otimes-entanglement-rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tensor Products (\(\otimes\)) &amp; Entanglement Rank
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-code-hands-on-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Code &amp; Hands-On Lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-3-probability-born-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Probability & the Born Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-4-supporting-math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Supporting Math
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-5-project-quantum-math-toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Project: QuantumMathToolkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantum Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quantum Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/module-2-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-1-classical-vs-quantum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Classical vs. Quantum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-2-double-slit-interference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Double-Slit Interference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-3-polarization-and-interferometers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Polarization & Interferometers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-4-stern-gerlach-and-measurement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Stern-Gerlach & Measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-5-uncertainty-and-tunnelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Uncertainty & Tunnelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-6-project-interference-simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Project: Interference Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/decoherence-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decoherence Preview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/module-2-recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 Recap & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-dirac-notation-kets-bras-and-normalized-state-vectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Dirac Notation: Kets, Bras, and Normalized State Vectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-inner-product-vs-outer-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Inner Product vs. Outer Product
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-matrices-as-space-transformations-operator-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Matrices as Space Transformations &amp; Operator Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Matrices as Space Transformations &amp; Operator Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-22-matrix-unitarity-playground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: 2×2 Matrix &amp; Unitarity Playground
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-eigenvalues-eigenvectors-the-spectral-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Eigenvalues, Eigenvectors &amp; The Spectral Theorem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tensor-products-otimes-entanglement-rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tensor Products (\(\otimes\)) &amp; Entanglement Rank
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-code-hands-on-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Code &amp; Hands-On Lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="lesson-12-linear-algebra-states-gates-and-multi-qubit-spaces">Lesson 1.2: Linear Algebra — States, Gates, and Multi-Qubit Spaces</h1>
+<div class="lesson-meta">
+<ul>
+<li><strong>Level:</strong> Beginner</li>
+<li><strong>Prerequisites:</strong> <a href="../1-1-complex-numbers/">Lesson 1.1: Complex Numbers</a></li>
+<li><strong>Estimated time:</strong> 60–75 minutes</li>
+<li><strong>Learning objectives:</strong><ol>
+<li>Represent quantum states in finite-dimensional complex Euclidean spaces <span class="arithmatex">\(\mathbb{C}^n\)</span> using Dirac <a href="../../resources/glossary/#ket">kets</a> and <a href="../../resources/glossary/#bra">bras</a>.</li>
+<li>Compute and distinguish <a href="../../resources/glossary/#inner-product">inner products</a> (<span class="arithmatex">\(\langle\phi|\psi\rangle\)</span>, scalars) from <a href="../../resources/glossary/#outer-product">outer products</a> (<span class="arithmatex">\(|\psi\rangle\langle\phi|\)</span>, rank-1 projectors and completeness relations).</li>
+<li>Classify the four core quantum operators—<a href="../../resources/glossary/#unitary">Unitary</a>, <a href="../../resources/glossary/#hermitian">Hermitian</a>, <a href="../../resources/glossary/#projector">Projector</a>, and <a href="../../resources/glossary/#density-operator">Density Operator</a>—and their eigenvalue properties.</li>
+<li>Compute eigenvalues/eigenvectors, apply the <strong>Spectral Theorem</strong>, and choose <code>np.linalg.eigh</code> over <code>np.linalg.eig</code> for Hermitian matrices.</li>
+<li>Combine multi-qubit states and gates via the <a href="../../resources/glossary/#tensor-product">tensor product</a> (<span class="arithmatex">\(\otimes\)</span>), prove entanglement via matrix rank, and avoid Qiskit qubit-ordering pitfalls.</li>
+</ol>
+</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-dirac-notation-kets-bras-and-normalized-state-vectors">1. Dirac Notation: Kets, Bras, and Normalized State Vectors</h2>
+<p>Every discrete quantum register of dimension <span class="arithmatex">\(n\)</span> lives in an <span class="arithmatex">\(n\)</span>-dimensional complex vector space <span class="arithmatex">\(\mathbb{C}^n\)</span> (a finite-dimensional Hilbert space). Pure quantum states are unit vectors in <span class="arithmatex">\(\mathbb{C}^n\)</span>.</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.6 — Normalizing a State Vector Onto the Unit Circle</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation normalizing vector [1.6, 1.2] onto the unit circle at [0.8, 0.6] alongside basis vectors |0&gt; and |1&gt;" controls="controls" poster="../../assets/animations/1_2_vectors_as_states.png" preload="none">
+<source src="../../assets/animations/1_2_vectors_as_states.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Rescaling a raw vector by its Euclidean length puts it squarely on the unit circle (<span class="arithmatex">\(|0.8|^2 + |0.6|^2 = 1.00\)</span>), making it a valid qubit state.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>VectorsAsStates</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Basis states <span class="arithmatex">\(|0\rangle = [1, 0]^T\)</span> and <span class="arithmatex">\(|1\rangle = [0, 1]^T\)</span> sit along perpendicular unit axes. An unnormalized vector <span class="arithmatex">\([1.6, 1.2]^T\)</span> has length <code>2</code>, sitting outside the unit circle; dividing by <code>2</code> shrinks it onto <span class="arithmatex">\([0.8, 0.6]^T\)</span> on the unit circle.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_2_linear_algebra.py"><code>animations/lesson_1_2_linear_algebra.py</code></a></li>
+</ul>
+</details>
+<p><strong>Math:</strong> In <strong>bra-ket notation</strong>:</p>
+<ul>
+<li><strong>Ket (<span class="arithmatex">\(|\psi\rangle\)</span>):</strong> A column vector in <span class="arithmatex">\(\mathbb{C}^n\)</span>. For a single qubit (<span class="arithmatex">\(n = 2\)</span>), the computational basis vectors are:</li>
+</ul>
+<div class="arithmatex">\[
+|0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad
+|1\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad
+|\psi\rangle = \alpha|0\rangle + \beta|1\rangle = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}
+\]</div>
+<ul>
+<li><strong>Bra (<span class="arithmatex">\(\langle\psi|\)</span>):</strong> The <strong>conjugate transpose (adjoint)</strong> row vector <span class="arithmatex">\(|\psi\rangle^\dagger = (|\psi\rangle^T)^*\)</span>:</li>
+</ul>
+<div class="arithmatex">\[
+\langle\psi| = |\psi\rangle^\dagger = \begin{pmatrix} \alpha^* &amp; \beta^* \end{pmatrix}, \qquad
+\langle 0| = \begin{pmatrix} 1 &amp; 0 \end{pmatrix}, \qquad
+\langle 1| = \begin{pmatrix} 0 &amp; 1 \end{pmatrix}
+\]</div>
+<hr />
+<h2 id="2-inner-product-vs-outer-product">2. Inner Product vs. Outer Product</h2>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.7 — Inner Product Projection &amp; Orthogonality</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation sweeping |psi&gt; from 0 to 180 degrees relative to |phi&gt; while projecting onto |phi&gt;" controls="controls" poster="../../assets/animations/1_2_inner_product_overlap.png" preload="none">
+<source src="../../assets/animations/1_2_inner_product_overlap.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Dropping a perpendicular onto <span class="arithmatex">\(|\phi\rangle\)</span> visualizes the inner product <span class="arithmatex">\(\langle\phi|\psi\rangle\)</span>: <span class="arithmatex">\(100\%\)</span> overlap at <span class="arithmatex">\(0^\circ\)</span>, <span class="arithmatex">\(50\%\)</span> at <span class="arithmatex">\(45^\circ\)</span>, and <span class="arithmatex">\(0\%\)</span> (orthogonal) at <span class="arithmatex">\(90^\circ\)</span>.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>InnerProductOverlap</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Sweeping <span class="arithmatex">\(|\psi\rangle\)</span> from <span class="arithmatex">\(0^\circ\)</span> through <span class="arithmatex">\(45^\circ\)</span>, <span class="arithmatex">\(90^\circ\)</span>, and <span class="arithmatex">\(180^\circ\)</span> tracks both <span class="arithmatex">\(\langle\phi|\psi\rangle\)</span> and <span class="arithmatex">\(|\langle\phi|\psi\rangle|^2\)</span>. At <span class="arithmatex">\(90^\circ\)</span>, the projection collapses to zero, marking orthogonal states.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_2_linear_algebra.py"><code>animations/lesson_1_2_linear_algebra.py</code></a></li>
+</ul>
+</details>
+<p>Putting a bra and ket in opposite orders creates two completely different mathematical objects:</p>
+<ol>
+<li><strong><a href="../../resources/glossary/#inner-product">Inner Product</a> (<span class="arithmatex">\(\langle\phi|\psi\rangle\)</span> — Bra-Ket <span class="arithmatex">\(\to\)</span> Complex Scalar):</strong> Measures geometric overlap between two states:</li>
+</ol>
+<div class="arithmatex">\[
+\langle\phi|\psi\rangle = \begin{pmatrix} \phi_0^* &amp; \phi_1^* \end{pmatrix} \begin{pmatrix} \psi_0 \\ \psi_1 \end{pmatrix} = \phi_0^*\psi_0 + \phi_1^*\psi_1 \in \mathbb{C}
+\]</div>
+<ul>
+<li><strong>Conjugate symmetry:</strong> <span class="arithmatex">\(\langle\phi|\psi\rangle = \langle\psi|\phi\rangle^*\)</span>.</li>
+<li><strong>Euclidean norm:</strong> <span class="arithmatex">\(\||\psi\rangle\| = \sqrt{\langle\psi|\psi\rangle} = \sqrt{|\psi_0|^2 + |\psi_1|^2}\)</span>.</li>
+<li>
+<p><strong>Orthogonality:</strong> <span class="arithmatex">\(|\phi\rangle \perp |\psi\rangle\)</span> iff <span class="arithmatex">\(\langle\phi|\psi\rangle = 0\)</span> (e.g., <span class="arithmatex">\(\langle 0|1\rangle = 0\)</span>, <span class="arithmatex">\(\langle +|-\rangle = 0\)</span>). Orthogonal states are <span class="arithmatex">\(100\%\)</span> distinguishable by a single measurement.</p>
+</li>
+<li>
+<p><strong><a href="../../resources/glossary/#outer-product">Outer Product</a> (<span class="arithmatex">\(|\psi\rangle\langle\phi|\)</span> — Ket-Bra <span class="arithmatex">\(\to\)</span> Matrix Operator):</strong> Builds an <span class="arithmatex">\(n \times n\)</span> matrix:</p>
+</li>
+</ul>
+<div class="arithmatex">\[
+|\psi\rangle\langle\phi| = \begin{pmatrix} \psi_0 \\ \psi_1 \end{pmatrix} \begin{pmatrix} \phi_0^* &amp; \phi_1^* \end{pmatrix} = \begin{pmatrix} \psi_0\phi_0^* &amp; \psi_0\phi_1^* \\ \psi_1\phi_0^* &amp; \psi_1\phi_1^* \end{pmatrix}
+\]</div>
+<ul>
+<li><strong>Projectors:</strong> For a unit vector <span class="arithmatex">\(|\psi\rangle\)</span>, <span class="arithmatex">\(\Pi_\psi = |\psi\rangle\langle\psi|\)</span> is a rank-1 projection operator satisfying <span class="arithmatex">\(\Pi_\psi^2 = \Pi_\psi\)</span> and <span class="arithmatex">\(\Pi_\psi^\dagger = \Pi_\psi\)</span>.</li>
+<li><strong>Completeness relation:</strong> Summing projectors over any orthonormal basis gives the Identity matrix:</li>
+</ul>
+<div class="arithmatex">\[
+|0\rangle\langle 0| + |1\rangle\langle 1| = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix} + \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = I
+\]</div>
+<hr />
+<h2 id="3-matrices-as-space-transformations-operator-classes">3. Matrices as Space Transformations &amp; Operator Classes</h2>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.8 — 2×2 Matrices Transform Basis Vectors and Space</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="3B1B-style grid animation showing a shear matrix deforming space followed by Hadamard rotating and reflecting space rigidly" controls="controls" poster="../../assets/animations/1_2_matrix_as_transformation.png" preload="none">
+<source src="../../assets/animations/1_2_matrix_as_transformation.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>A <span class="arithmatex">\(2 \times 2\)</span> matrix sends <span class="arithmatex">\(|0\rangle\)</span> to its first column and <span class="arithmatex">\(|1\rangle\)</span> to its second column while keeping grid lines parallel. Hadamard <span class="arithmatex">\(H\)</span> maps <span class="arithmatex">\(|0\rangle \to |+\rangle\)</span> and <span class="arithmatex">\(|1\rangle \to |-\rangle\)</span> rigidly.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>MatrixAsTransformation</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Basis vectors <span class="arithmatex">\(|0\rangle\)</span>, <span class="arithmatex">\(|1\rangle\)</span>, and a superposition <span class="arithmatex">\(|\psi\rangle = 0.8|0\rangle + 0.6|1\rangle\)</span> ride along with a coordinate grid. A general shear stretches space, whereas the Hadamard matrix <span class="arithmatex">\(H\)</span> acts as a rigid rotation/reflection.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_2_linear_algebra.py"><code>animations/lesson_1_2_linear_algebra.py</code></a></li>
+</ul>
+</details>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.9 — Unitary Gates Preserve the Unit Circle; Non-Unitary Operators Distort It</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Side-by-side comparison of unitary Hadamard keeping all 8 state vectors on the unit circle while a non-unitary matrix squashes the circle into an ellipse" controls="controls" poster="../../assets/animations/1_2_unitary_preserves_length.png" preload="none">
+<source src="../../assets/animations/1_2_unitary_preserves_length.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Unitary <span class="arithmatex">\(H\)</span> keeps every arrow on the radius-1 circle (conserving total probability <span class="arithmatex">\(= 1\)</span>); non-unitary <span class="arithmatex">\(M\)</span> squashes the circle into an ellipse.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>UnitaryPreservesLength</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Eight unit-length state arrows sit around the circle on both sides. Applying <span class="arithmatex">\(H\)</span> on the left keeps every arrow length <span class="arithmatex">\(1\)</span>; applying a non-unitary matrix with eigenvalues <code>1</code> and <code>0.5</code> on the right collapses the circle into an ellipse.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_2_linear_algebra.py"><code>animations/lesson_1_2_linear_algebra.py</code></a></li>
+</ul>
+</details>
+<p>Applying gate <span class="arithmatex">\(A\)</span> to state <span class="arithmatex">\(|\psi\rangle\)</span> is matrix-vector multiplication <span class="arithmatex">\(|\psi'\rangle = A|\psi\rangle\)</span>. Gate multiplication is associative <span class="arithmatex">\((AB)C = A(BC)\)</span> and generally <strong>non-commutative</strong> (<span class="arithmatex">\(AB \neq BA\)</span>, e.g. <span class="arithmatex">\(XZ = -ZX\)</span>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operator Class</th>
+<th style="text-align: left;">Defining Condition</th>
+<th style="text-align: left;">Eigenvalue Property</th>
+<th style="text-align: left;">Role in Quantum Computing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="../../resources/glossary/#unitary">Unitary</a> (<span class="arithmatex">\(U\)</span>)</strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(U^\dagger U = U U^\dagger = I\)</span> (<span class="arithmatex">\(U^{-1} = U^\dagger\)</span>)</td>
+<td style="text-align: left;">All eigenvalues have modulus 1 ((</td>
+<td style="text-align: left;">\lambda_k</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../../resources/glossary/#hermitian">Hermitian</a> (<span class="arithmatex">\(H\)</span>)</strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(H^\dagger = H\)</span></td>
+<td style="text-align: left;">All eigenvalues are strictly <strong>real</strong> (<span class="arithmatex">\(\lambda_k \in \mathbb{R}\)</span>)</td>
+<td style="text-align: left;"><strong>Observables &amp; Hamiltonians:</strong> physical measurement quantities</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../../resources/glossary/#projector">Projector</a> (<span class="arithmatex">\(\Pi\)</span>)</strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(\Pi^\dagger = \Pi\)</span> and <span class="arithmatex">\(\Pi^2 = \Pi\)</span></td>
+<td style="text-align: left;">Eigenvalues are strictly <code>0</code> or <code>1</code></td>
+<td style="text-align: left;"><strong>Projective measurements:</strong> collapses onto subspaces</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../../resources/glossary/#density-operator">Density Operator</a> (<span class="arithmatex">\(\rho\)</span>)</strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(\rho^\dagger = \rho\)</span>, <span class="arithmatex">\(\rho \ge 0\)</span> (PSD), <span class="arithmatex">\(\text{Tr}(\rho) = 1\)</span></td>
+<td style="text-align: left;">Non-negative real eigenvalues summing to <code>1</code></td>
+<td style="text-align: left;"><strong>General quantum states:</strong> pure and noisy/mixed states</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interactive-widget-22-matrix-unitarity-playground">Interactive Widget: 2×2 Matrix &amp; Unitarity Playground</h3>
+<div data-qca-widget="matrix-playground"></div>
+<noscript>
+  <p><em>Interactive Matrix Playground requires JavaScript. Enable JavaScript to test matrices visually, or run Lab 1.2 in Colab.</em></p>
+</noscript>
+
+<hr />
+<h2 id="4-eigenvalues-eigenvectors-the-spectral-theorem">4. Eigenvalues, Eigenvectors &amp; The Spectral Theorem</h2>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.10 — Eigenvectors Stay on Their Own Span Lines</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation applying Pauli-X to 7 vectors: regular vectors rotate off their lines while eigenvectors |+&gt; and |-&gt; remain on their dashed span lines" controls="controls" poster="../../assets/animations/1_2_eigenvectors_survive.png" preload="none">
+<source src="../../assets/animations/1_2_eigenvectors_survive.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Under Pauli-<span class="arithmatex">\(X\)</span>, <span class="arithmatex">\(|+\rangle\)</span> stays fixed (<span class="arithmatex">\(\lambda = +1\)</span>) and <span class="arithmatex">\(|-\rangle\)</span> flips cleanly along its line (<span class="arithmatex">\(\lambda = -1\)</span>), while <span class="arithmatex">\(|0\rangle\)</span> swings onto <span class="arithmatex">\(|1\rangle\)</span>.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>EigenvectorsSurviveTransform</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Pauli-<span class="arithmatex">\(X = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</span> reflects space across the <span class="arithmatex">\(45^\circ\)</span> diagonal. Regular vectors like <span class="arithmatex">\(|0\rangle\)</span> leave their dashed lines, while eigenvectors <span class="arithmatex">\(|+\rangle\)</span> and <span class="arithmatex">\(|-\rangle\)</span> remain strictly on their respective span lines.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_2_linear_algebra.py"><code>animations/lesson_1_2_linear_algebra.py</code></a></li>
+</ul>
+</details>
+<p>A nonzero vector <span class="arithmatex">\(|v\rangle\)</span> is an <strong>eigenvector</strong> of <span class="arithmatex">\(A\)</span> with <a href="../../resources/glossary/#eigenvalue">eigenvalue</a> <span class="arithmatex">\(\lambda \in \mathbb{C}\)</span> when <span class="arithmatex">\(A|v\rangle = \lambda|v\rangle\)</span>, found by solving <span class="arithmatex">\(\det(A - \lambda I) = 0\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Worked Example — Eigenvalues &amp; Eigenvectors of Pauli-<span class="arithmatex">\(X\)</span></p>
+<p>For <span class="arithmatex">\(X = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</span>:</p>
+<ol>
+<li>Solve <span class="arithmatex">\(\det(X - \lambda I) = \det\begin{pmatrix} -\lambda &amp; 1 \\ 1 &amp; -\lambda \end{pmatrix} = \lambda^2 - 1 = 0 \implies \lambda_1 = +1,\; \lambda_2 = -1\)</span>.</li>
+<li>For <span class="arithmatex">\(\lambda_1 = +1\)</span>: <span class="arithmatex">\(X|+\rangle = |+\rangle\)</span>, giving <span class="arithmatex">\(|+\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}\)</span>.</li>
+<li>For <span class="arithmatex">\(\lambda_2 = -1\)</span>: <span class="arithmatex">\(X|-\rangle = -|-\rangle\)</span>, giving <span class="arithmatex">\(|-\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}\)</span>.</li>
+</ol>
+</div>
+<p><strong><a href="../../resources/glossary/#spectral-theorem">Spectral Theorem</a>:</strong> Every normal matrix (including all Unitary and Hermitian operators) decomposes into orthogonal projectors weighted by its eigenvalues:</p>
+<div class="arithmatex">\[
+A = \sum_{k=1}^{n} \lambda_k |v_k\rangle\langle v_k|
+\]</div>
+<p>For instance, <span class="arithmatex">\(Z = (+1)|0\rangle\langle 0| + (-1)|1\rangle\langle 1|\)</span>.</p>
+<div class="admonition warning">
+<p class="admonition-title">NumPy gotcha: <code>np.linalg.eig</code> vs. <code>np.linalg.eigh</code></p>
+<p>Hermitian observables have real eigenvalues and unitary eigenvalues have modulus <code>1</code>. However, <code>np.linalg.eig</code> on a unitary does not guarantee orthonormal eigenvectors for degenerate eigenvalues, so use <code>np.linalg.eigh</code> for Hermitian matrices.</p>
+</div>
+<hr />
+<h2 id="5-tensor-products-otimes-entanglement-rank">5. Tensor Products (<span class="arithmatex">\(\otimes\)</span>) &amp; Entanglement Rank</h2>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.11 — Kronecker Block Expansion &amp; \(2^n\) State-Space Growth</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation showing Kronecker block expansion of |0&gt; tensor |1&gt; = |01&gt; and amplitude counts doubling 2, 4, 8, 16" controls="controls" poster="../../assets/animations/1_2_tensor_product_build.png" preload="none">
+<source src="../../assets/animations/1_2_tensor_product_build.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Taking <span class="arithmatex">\(|a\rangle \otimes |b\rangle\)</span> scales the entire vector <span class="arithmatex">\(|b\rangle\)</span> by each entry of <span class="arithmatex">\(|a\rangle\)</span>, doubling the state-vector dimension with every added qubit (<span class="arithmatex">\(2^n\)</span>).</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>TensorProductBuild</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Forming <span class="arithmatex">\(|0\rangle \otimes |1\rangle\)</span> places <span class="arithmatex">\(1 \cdot [0, 1]^T\)</span> above <span class="arithmatex">\(0 \cdot [0, 1]^T\)</span> to build <span class="arithmatex">\([0, 1, 0, 0]^T = |01\rangle\)</span>. A growing bar chart illustrates how 1, 2, 3, and 4 qubits require <code>2</code>, <code>4</code>, <code>8</code>, and <code>16</code> amplitudes—and 50 qubits already exceed <span class="arithmatex">\(10^{15}\)</span> amplitudes.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_2_linear_algebra.py"><code>animations/lesson_1_2_linear_algebra.py</code></a></li>
+</ul>
+</details>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.12 — Why Entangled Bell States Have Rank 2 and Cannot Factor</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation contrasting rank-1 matrix of separable state |0+&gt; against rank-2 diagonal matrix of entangled Bell state |Phi+&gt;" controls="controls" poster="../../assets/animations/1_2_entangled_not_product.png" preload="none">
+<source src="../../assets/animations/1_2_entangled_not_product.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Reshaping a 2-qubit state into a <span class="arithmatex">\(2 \times 2\)</span> matrix exposes entanglement: separable <span class="arithmatex">\(|0+\rangle\)</span> has rank <code>1</code>, whereas Bell state <span class="arithmatex">\(|\Phi^+\rangle\)</span> has rank <code>2</code>.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>EntangledNotAProduct</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Matching <span class="arithmatex">\(|a\rangle \otimes |b\rangle = [a_0 b_0, a_0 b_1, a_1 b_0, a_1 b_1]^T\)</span> to <span class="arithmatex">\([1/\sqrt{2}, 0, 0, 1/\sqrt{2}]^T\)</span> fails: nonzero <span class="arithmatex">\(a_0 b_0\)</span> and <span class="arithmatex">\(a_1 b_1\)</span> force all four components nonzero, contradicting <span class="arithmatex">\(a_0 b_1 = 0\)</span>. Reshaping into a <span class="arithmatex">\(2\times 2\)</span> matrix reveals rank 2.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_2_linear_algebra.py"><code>animations/lesson_1_2_linear_algebra.py</code></a></li>
+</ul>
+</details>
+<p>For two vectors <span class="arithmatex">\(|a\rangle, |b\rangle \in \mathbb{C}^2\)</span> and gates <span class="arithmatex">\(U, V\)</span>:</p>
+<div class="arithmatex">\[
+|a\rangle \otimes |b\rangle = \begin{pmatrix} a_0 b_0 \\ a_0 b_1 \\ a_1 b_0 \\ a_1 b_1 \end{pmatrix}, \qquad
+U \otimes V = \begin{pmatrix} u_{00}V &amp; u_{01}V \\ u_{10}V &amp; u_{11}V \end{pmatrix}, \qquad
+(U \otimes V)(|a\rangle \otimes |b\rangle) = (U|a\rangle) \otimes (V|b\rangle)
+\]</div>
+<blockquote>
+<p><strong>Note on Qiskit's Qubit Ordering:</strong> Many textbooks write <span class="arithmatex">\(|q_0\rangle \otimes |q_1\rangle\)</span> left-to-right (big-endian), whereas Qiskit orders circuit wires right-to-left (<code>|q_{n-1} ... q_1 q_0&gt;</code>) so <code>q_0</code> is the rightmost (least significant) bit.</p>
+</blockquote>
+<hr />
+<h2 id="6-code-hands-on-lab">6. Code &amp; Hands-On Lab</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ket_0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ket_1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">H</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># 1. Non-commutativity &amp; anti-commutator XZ + ZX = 0</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"XZ == ZX?:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">Z</span><span class="p">,</span> <span class="n">Z</span> <span class="o">@</span> <span class="n">X</span><span class="p">))</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"XZ + ZX == 0?:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">Z</span> <span class="o">+</span> <span class="n">Z</span> <span class="o">@</span> <span class="n">X</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))))</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># 2. Spectral decomposition of Z = (+1)|0&gt;&lt;0| + (-1)|1&gt;&lt;1|</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">Z_spec</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="p">(</span><span class="n">ket_0</span> <span class="o">@</span> <span class="n">ket_0</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">*</span> <span class="p">(</span><span class="n">ket_1</span> <span class="o">@</span> <span class="n">ket_1</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Spectral reconstruction matches Z?:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">Z_spec</span><span class="p">))</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1"># 3. Two-qubit operator (H (x) X) acting on |01&gt;</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"(H (x) X)|01&gt; =</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">ket_0</span><span class="p">,</span> <span class="n">ket_1</span><span class="p">))</span>
+</span></code></pre></div>
+<div class="colab-link">
+  <a href="https://colab.research.google.com/github/Kowshik-Sainath/quantum-academy/blob/main/notebooks/01b_linear_algebra.ipynb" target="_blank" rel="noopener">
+    <img src="../../assets/open-in-colab.svg" alt="Open in Colab">
+  </a>
+</div>
+
+<hr />
+<h2 id="7-quiz-coding-challenges">7. Quiz &amp; Coding Challenges</h2>
+<h3 id="quiz-click-to-reveal-answers">Quiz (Click to Reveal Answers)</h3>
+<details class="question">
+<summary>1. Why must quantum gates be unitary (<span class="arithmatex">\(U^\dagger U = I\)</span>)?</summary>
+<p>Unitary operators preserve vector norms, ensuring that the sum of outcome probabilities across all basis states always stays equal to <code>1</code>.</p>
+</details>
+<details class="question">
+<summary>2. Suppose matrix <span class="arithmatex">\(M\)</span> has eigenvalues <span class="arithmatex">\(\lambda_1 = 1\)</span> and <span class="arithmatex">\(\lambda_2 = 0.5\)</span>. Can <span class="arithmatex">\(M\)</span> be a valid quantum gate?</summary>
+<p><strong>No.</strong> Any unitary matrix must have eigenvalues with modulus <span class="arithmatex">\(|\lambda| = 1\)</span>. Here <span class="arithmatex">\(|\lambda_2| = 0.5 \neq 1\)</span>, so <span class="arithmatex">\(M\)</span> shrinks vectors along its second eigenvector and fails to conserve probability.</p>
+</details>
+<details class="question">
+<summary>3. How does the Spectral Theorem express a Hermitian observable like Pauli-<span class="arithmatex">\(Z\)</span>?</summary>
+<p><span class="arithmatex">\(Z = (+1)|0\rangle\langle 0| + (-1)|1\rangle\langle 1|\)</span>—a sum of orthogonal rank-1 projectors weighted by its real eigenvalues.</p>
+</details>
+<details class="question">
+<summary>4. Why prefer <code>np.linalg.eigh</code> over <code>np.linalg.eig</code> for Hermitian matrices?</summary>
+<p><code>np.linalg.eigh</code> guarantees real eigenvalues and mutually orthonormal eigenvectors even when eigenvalues are degenerate, whereas <code>np.linalg.eig</code> does not guarantee orthonormal eigenvectors for degenerate eigenvalues.</p>
+</details>
+<details class="question">
+<summary>5. How many complex numbers describe a 10-qubit state vector vs. a 30-qubit state vector?</summary>
+<p><span class="arithmatex">\(2^{10} = 1{,}024\)</span> complex amplitudes for 10 qubits, and <span class="arithmatex">\(2^{30} = 1{,}073{,}741{,}824\)</span> (over 1 billion) amplitudes for 30 qubits.</p>
+</details>
+<h3 id="coding-challenges">Coding Challenges</h3>
+<ol>
+<li><strong>Spectral check on <span class="arithmatex">\(X\)</span>:</strong> Use <code>np.linalg.eigh(X)</code> to get eigenvalues and eigenvectors of Pauli-<span class="arithmatex">\(X\)</span>, then reconstruct <code>X</code> from <span class="arithmatex">\(\sum_k \lambda_k |v_k\rangle\langle v_k|\)</span> and verify <code>np.allclose(X_reconstructed, X)</code>.</li>
+<li><strong>Mixed-product identity:</strong> Verify numerically for <code>U = H</code>, <code>V = X</code>, <code>a = |0&gt;</code>, <code>b = |1&gt;</code> that <code>np.kron(U, V) @ np.kron(a, b)</code> equals <code>np.kron(U @ a, V @ b)</code>.</li>
+</ol>
+<hr />
+<h2 id="8-go-deeper-optional">8. Go Deeper <em>(Optional)</em></h2>
+<ul>
+<li><em>(Optional)</em> <strong><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab">3Blue1Brown — Essence of Linear Algebra</a></strong>: Chapters 3–4 (linear transformations) and Chapter 14 (eigenvectors).</li>
+<li><em>(Optional)</em> <strong><a href="https://docs.manim.community/">Manim Community Documentation</a></strong>: Official reference for <code>ApplyMatrix</code> and coordinate spaces.</li>
+</ul>
+<hr />
+<h2 id="next-lesson">Next Lesson</h2>
+<p>Continue to <strong><a href="../1-3-probability-born-rule/">Lesson 1.3: Probability, Statistics &amp; The Born Rule</a></strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../1-1-complex-numbers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 1.1 Complex Numbers &amp; Phase">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                1.1 Complex Numbers & Phase
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../1-3-probability-born-rule/" class="md-footer__link md-footer__link--next" aria-label="Next: 1.3 Probability &amp; the Born Rule">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                1.3 Probability & the Born Rule
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/widgets/math-core.js"></script>
+      
+        <script src="../../javascripts/widgets/complex-plane-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/phase-interference-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/matrix-playground.js"></script>
+      
+        <script src="../../javascripts/widgets/born-rule-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/physics-core.js"></script>
+      
+        <script src="../../javascripts/widgets/double-slit-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/polarizer-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/mach-zehnder-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/stern-gerlach-builder.js"></script>
+      
+        <script src="../../javascripts/widgets/uncertainty-tunnelling-lab.js"></script>
+      
+    
+  </body>
+</html>

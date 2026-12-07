@@ -1,0 +1,1700 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source, hands-on quantum computing course built for Python programmers.">
+      
+      
+      
+        <link rel="canonical" href="https://kowshik-sainath.github.io/quantum-academy/quantum-foundations/2-1-classical-vs-quantum/">
+      
+      
+        <link rel="prev" href="../module-2-overview/">
+      
+      
+        <link rel="next" href="../2-2-double-slit-interference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>2.1 Classical vs. Quantum - Quantum Computing Academy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/widgets.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lesson-21-classical-probability-vs-quantum-amplitudes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum Computing Academy" class="md-header__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Computing Academy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.1 Classical vs. Quantum
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum Computing Academy" class="md-nav__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum Computing Academy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/how-to-use-this-course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Use This Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/module-0-orientation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0: Orientation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mathematics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/module-1-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-1-complex-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Complex Numbers & Phase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-2-linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Linear Algebra for Qubits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-3-probability-born-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Probability & the Born Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-4-supporting-math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Supporting Math
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-5-project-quantum-math-toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Project: QuantumMathToolkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantum Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quantum Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-2-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Classical vs. Quantum
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Classical vs. Quantum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-probabilities-alone-cannot-explain-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why Probabilities Alone Cannot Explain Interference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-classical-coin-vs-quantum-coin-h-h-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Classical Coin vs. Quantum Coin (H · H = I)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-turning-the-phase-knob-smoothly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Turning the Phase Knob Smoothly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Turning the Phase Knob Smoothly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-check-test-two-path-phase-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Check: Test Two-Path Phase Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-code-quick-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Code Quick-Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-double-slit-interference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Double-Slit Interference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-polarization-and-interferometers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Polarization & Interferometers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-stern-gerlach-and-measurement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Stern-Gerlach & Measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-uncertainty-and-tunnelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Uncertainty & Tunnelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-project-interference-simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Project: Interference Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoherence-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decoherence Preview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-2-recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 Recap & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-probabilities-alone-cannot-explain-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why Probabilities Alone Cannot Explain Interference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-classical-coin-vs-quantum-coin-h-h-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Classical Coin vs. Quantum Coin (H · H = I)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-turning-the-phase-knob-smoothly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Turning the Phase Knob Smoothly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Turning the Phase Knob Smoothly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-check-test-two-path-phase-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Check: Test Two-Path Phase Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-code-quick-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Code Quick-Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="lesson-21-classical-probability-vs-quantum-amplitudes">Lesson 2.1: Classical Probability vs. Quantum Amplitudes</h1>
+<div class="lesson-meta">
+<ul>
+<li><strong>Level:</strong> Beginner</li>
+<li><strong>Prerequisites:</strong> <a href="../../mathematics/module-1-overview/">Module 1: Mathematics</a></li>
+<li><strong>Estimated time:</strong> 35–45 minutes</li>
+<li><strong>Learning objectives:</strong><ol>
+<li>Explain in plain English why classical non-negative probabilities can never cancel each other out.</li>
+<li>Compare a classical coin toss (<code>50/50</code>) with a <strong>Hadamard quantum coin</strong> (<code>100% |0⟩</code> on two applications).</li>
+<li>Compute output probability by adding complex <a href="../../resources/glossary/#amplitude">probability amplitudes</a> first and squaring second (<strong>amplitudes add, then you square</strong>).</li>
+<li>Explain how turning a relative <a href="../../resources/glossary/#phase">phase</a> slider turns constructive reinforcement into complete cancellation.</li>
+</ol>
+</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-why-probabilities-alone-cannot-explain-interference">1. Why Probabilities Alone Cannot Explain Interference</h2>
+<p><strong>Visual intuition first:</strong> Watch why positive numbers on a 1-D bar chart can only grow taller when combined, whereas 2-D arrows in the complex plane can point opposite ways and cancel to zero.</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 2.1 — Classical Probabilities Add; Quantum Amplitudes Interfere</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation comparing 1-D positive probability bars that always sum positively with 2-D complex amplitude arrows that can reinforce or cancel to zero" controls="controls" poster="../../assets/animations/2_1_probability_vs_amplitude.png" preload="none">
+<source src="../../assets/animations/2_1_probability_vs_amplitude.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Classical probabilities satisfy <span class="arithmatex">\(p \ge 0\)</span>, so <span class="arithmatex">\(p_1 + p_2\)</span> can never shrink. Quantum amplitudes live in <span class="arithmatex">\(\mathbb{C}\)</span>, so <span class="arithmatex">\(\psi_1 + \psi_2\)</span> can reach <span class="arithmatex">\(0\)</span> when opposing phases align head-to-tail.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>ProbabilityVsAmplitude</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> On the left, two positive probabilities (<code>0.25 + 0.25</code>) always stack to <code>0.50</code>. On the right, two complex amplitudes of length <code>0.5</code> first point along the same direction (summing to length <code>1.0</code>, probability <code>1.00</code>), then one rotates by <code>π</code> (<code>180°</code>) so their tip-to-tail sum collapses to zero (<code>P = 0.00</code>).</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_2_1.py"><code>animations/lesson_2_1.py</code></a></li>
+</ul>
+</details>
+<p><strong>Plain English:</strong> Suppose a system can reach an outcome via two distinct paths—Path 1 and Path 2. In ordinary probability theory, each path contributes a non-negative chance <span class="arithmatex">\(p_1 \ge 0\)</span> and <span class="arithmatex">\(p_2 \ge 0\)</span>. If two routes are mutually exclusive, the total chance is <span class="arithmatex">\(p_1 + p_2\)</span>. Opening a second open route can <em>never</em> make an event less likely.</p>
+<p>Quantum mechanics breaks that everyday intuition at a deeper level. Nature assigns each path a 2-D arrow—a <strong>complex amplitude</strong> <span class="arithmatex">\(\psi_1, \psi_2 \in \mathbb{C}\)</span>—and obeys one golden rule:</p>
+<blockquote>
+<p><strong>Add the amplitudes first, then take the squared length:</strong> <span class="arithmatex">\(P = |\psi_1 + \psi_2|^2\)</span>.</p>
+</blockquote>
+<p><em>(Physicist Richard Feynman often emphasized that the mystery of quantum interference captures the essential heart of quantum mechanics.)</em></p>
+<hr />
+<h2 id="2-classical-coin-vs-quantum-coin-h-h-i">2. Classical Coin vs. Quantum Coin (<code>H · H = I</code>)</h2>
+<p><strong>Visual intuition first:</strong> Compare flipping a fair classical coin twice with applying a Hadamard gate <code>H</code> twice to a qubit starting in <code>|0⟩</code>.</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 2.2 — Classical Coin vs. Hadamard Quantum Coin</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Probability tree comparison between two flips of a classical fair coin (50/50) and two applications of a Hadamard gate (100% return to |0&gt;)" controls="controls" poster="../../assets/animations/2_1_coin_interference.png" preload="none">
+<source src="../../assets/animations/2_1_coin_interference.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Two flips of a fair classical coin leave <code>50%</code> Heads / <code>50%</code> Tails. Applying the quantum Hadamard coin <span class="arithmatex">\(H\)</span> twice brings <span class="arithmatex">\(|0\rangle\)</span> back with <code>100%</code> certainty because the two paths reaching <span class="arithmatex">\(|1\rangle\)</span> carry opposite signs.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>CoinInterference</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> The top tree tracks a classical coin: every branch has weight <code>+0.5</code>, so after two flips <code>P(H) = 0.25 + 0.25 = 50%</code> and <code>P(T) = 50%</code>. The bottom tree tracks a Hadamard gate <code>H</code>: <code>|0⟩</code> goes to <code>(|0⟩ + |1⟩)/√2</code>; the second <code>H</code> turns <code>|1⟩</code> into <code>(|0⟩ - |1⟩)/√2</code>, so the <code>|1⟩</code> amplitudes <code>+1/2</code> and <code>-1/2</code> cancel (<code>0%</code>), while the <code>|0⟩</code> amplitudes <code>+1/2</code> and <code>+1/2</code> add (<code>|1|^2 = 100%</code>).</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_2_1.py"><code>animations/lesson_2_1.py</code></a></li>
+</ul>
+</details>
+<p><strong>Math:</strong> Writing <code>H</code> as a <span class="arithmatex">\(2 \times 2\)</span> unitary matrix:</p>
+<div class="arithmatex">\[
+H = \frac{1}{\sqrt{2}}
+\begin{pmatrix}
+1 &amp; 1 \\
+1 &amp; -1
+\end{pmatrix},
+\qquad
+H|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}},
+\qquad
+H\bigl(H|0\rangle\bigr) = \left(\frac{1}{2} + \frac{1}{2}\right)|0\rangle + \left(\frac{1}{2} - \frac{1}{2}\right)|1\rangle = |0\rangle
+\]</div>
+<p>Notice why <code>H</code> is <em>not</em> merely "a coin that puts the qubit in a 50/50 random state." If it were just classical randomness, a second flip would stay 50/50. Instead, the negative sign (<code>-1</code>) on the <code>|1⟩ → |1⟩</code> branch lets interference steer the qubit deterministically back to <code>|0⟩</code>.</p>
+<hr />
+<h2 id="3-turning-the-phase-knob-smoothly">3. Turning the Phase Knob Smoothly</h2>
+<p><strong>Visual intuition first:</strong> Watch how smoothly rotating one path's phase <span class="arithmatex">\(\varphi\)</span> from <span class="arithmatex">\(0\)</span> to <span class="arithmatex">\(2\pi\)</span> sweeps the resulting probability from <span class="arithmatex">\(100\%\)</span> down to <span class="arithmatex">\(0\%\)</span> and back.</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 2.3 — Sweeping Relative Phase Sweeps Probability</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation sweeping the relative phase phi between two equal amplitudes from 0 to 2*pi while plotting P = cos^2(phi/2)" controls="controls" poster="../../assets/animations/2_1_phase_cancels_paths.png" preload="none">
+<source src="../../assets/animations/2_1_phase_cancels_paths.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>As relative phase <span class="arithmatex">\(\varphi\)</span> changes, the resultant amplitude trace <span class="arithmatex">\(\frac{1}{2}(1 + e^{i\varphi})\)</span> shrinks smoothly to zero at <span class="arithmatex">\(\varphi = \pi\)</span> and returns to full length at <span class="arithmatex">\(\varphi = 2\pi\)</span>.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>PhaseCancelsPaths</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Left: two length-<code>0.5</code> phasors add tip-to-tail as the second arrow rotates counter-clockwise by angle <code>φ</code>. Right: the curve <code>P(φ) = cos²(φ/2)</code> drops from <code>1.00</code> at <code>φ = 0</code>, hits <code>0.50</code> at <code>φ = π/2</code> (perpendicular arrows), reaches <code>0.00</code> at <code>φ = π</code> (opposite arrows), and climbs back to <code>1.00</code> at <code>φ = 2π</code>.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_2_1.py"><code>animations/lesson_2_1.py</code></a></li>
+</ul>
+</details>
+<p><strong>Math:</strong> Suppose two paths contribute equal magnitude <span class="arithmatex">\(1/2\)</span> with relative phase <span class="arithmatex">\(\varphi\)</span>:</p>
+<div class="arithmatex">\[
+P(\varphi) = \left|\frac{1}{2} + \frac{1}{2}e^{i\varphi}\right|^2
+= \frac{1}{4}\bigl(1 + e^{i\varphi}\bigr)\bigl(1 + e^{-i\varphi}\bigr)
+= \frac{1 + \cos\varphi}{2}
+= \cos^2\!\left(\frac{\varphi}{2}\right)
+\]</div>
+<p>This exact cosine-squared formula appears everywhere in Module 2—in the <a href="../2-2-double-slit-interference/">double-slit experiment</a>, in <a href="../2-3-polarization-and-interferometers/">Malus's law and Mach-Zehnder interferometers</a>, and inside single-qubit rotation gates.</p>
+<h3 id="interactive-check-test-two-path-phase-interference">Interactive Check: Test Two-Path Phase Interference</h3>
+<div data-qca-widget="phase-interference"></div>
+<noscript>
+  <p><em>Interactive Phase Interference Explorer requires JavaScript. Enable JavaScript to adjust phases live.</em></p>
+</noscript>
+
+<div class="admonition warning">
+<p class="admonition-title">Common misconception</p>
+<p><strong>Myth:</strong> <em>"In a superposition, a quantum particle secretly chooses one path like a hidden coin flip, and we just don't know which."</em><br />
+<strong>Reality:</strong> If the particle secretly chose Path 1 or Path 2 (each with probability <span class="arithmatex">\(0.5\)</span>), the two outcomes could only add—never cancel to <span class="arithmatex">\(0\%\)</span>. Destructive interference proves both paths contribute simultaneously through their amplitudes unless something in the environment distinguishes which path was taken.</p>
+</div>
+<hr />
+<h2 id="4-code-quick-check">4. Code Quick-Check</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Compare classical sum vs quantum interference across phase differences</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">phis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">])</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">classical_sum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">phis</span><span class="p">,</span> <span class="n">p1</span> <span class="o">+</span> <span class="n">p2</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">psi1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">p1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="mf">0.0</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">psi2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">p2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">phis</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">quantum_prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">psi1</span> <span class="o">+</span> <span class="n">psi2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">for</span> <span class="n">phi</span><span class="p">,</span> <span class="n">qc</span><span class="p">,</span> <span class="n">cl</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">phis</span><span class="p">,</span> <span class="n">quantum_prob</span><span class="p">,</span> <span class="n">classical_sum</span><span class="p">):</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"phi=</span><span class="si">{</span><span class="n">phi</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">*pi -&gt; quantum P=</span><span class="si">{</span><span class="n">qc</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> vs classical P=</span><span class="si">{</span><span class="n">cl</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="5-quiz-coding-challenges">5. Quiz &amp; Coding Challenges</h2>
+<h3 id="quiz-click-to-reveal-answers">Quiz (Click to Reveal Answers)</h3>
+<details class="question">
+<summary>1. Why can classical probabilities never produce destructive interference?</summary>
+<p>Because every classical probability satisfies <span class="arithmatex">\(p \ge 0\)</span>. Adding two non-negative numbers can never yield less than either term, so two routes can never cancel each other out.</p>
+</details>
+<details class="question">
+<summary>2. What is the single fundamental rule linking quantum amplitudes to observed probabilities?</summary>
+<p><strong>Amplitudes add, then you square:</strong> add the complex amplitudes of all indistinguishable paths reaching an outcome, then take the squared modulus <span class="arithmatex">\(|\sum_j \psi_j|^2\)</span>.</p>
+</details>
+<details class="question">
+<summary>3. Why does applying the Hadamard gate <code>H</code> twice return <code>|0⟩</code> instead of leaving the qubit in a 50/50 mix?</summary>
+<p>The matrix entry <span class="arithmatex">\(H_{1,1} = -1/\sqrt{2}\)</span> introduces a negative sign on the <code>|1⟩ → |1⟩</code> branch, causing the two paths to <code>|1⟩</code> (<code>+1/2</code> and <code>-1/2</code>) to cancel completely while the paths to <code>|0⟩</code> reinforce (<code>+1/2 + 1/2 = 1</code>).</p>
+</details>
+<details class="question">
+<summary>4. Two equal-amplitude paths of magnitude <code>1/2</code> arrive perpendicular in the complex plane (<span class="arithmatex">\(\varphi = \pi/2\)</span>). What is the resulting probability?</summary>
+<p><span class="arithmatex">\(\left|\frac{1}{2} + \frac{i}{2}\right|^2 = \frac{1}{4} + \frac{1}{4} = 0.50\)</span> (<code>50%</code>)—the cross-interference term <span class="arithmatex">\(2\text{Re}(\psi_1^*\psi_2)\)</span> is zero when arrows are perpendicular.</p>
+</details>
+<details class="question">
+<summary>5. What happens to <code>P(φ) = |0.5 + 0.5 e^{iφ}|²</code> if you multiply <em>both</em> amplitudes by an overall global phase <code>e^{iγ}</code>?</summary>
+<p>Nothing observable changes: <span class="arithmatex">\(|e^{i\gamma}(\psi_1 + \psi_2)|^2 = |e^{i\gamma}|^2|\psi_1 + \psi_2|^2 = |\psi_1 + \psi_2|^2\)</span>. Only the <strong>relative phase</strong> between paths controls interference.</p>
+</details>
+<h3 id="coding-challenges">Coding Challenges</h3>
+<ol>
+<li><strong>Three-path cancellation:</strong> Construct three equal-magnitude complex numbers <code>psi_1, psi_2, psi_3</code> of modulus <code>1/3</code> whose phases are <code>0</code>, <code>2*pi/3</code>, and <code>4*pi/3</code>. Verify in NumPy that <code>np.abs(psi_1 + psi_2 + psi_3)**2 &lt; 1e-12</code>, whereas the incoherent sum is <code>3 * (1/9) = 1/3</code>.</li>
+<li><strong>Hadamard sign swap:</strong> Modify the <code>H</code> matrix by removing the minus sign (<code>[[1, 1], [1, 1]] / np.sqrt(2)</code>). Check whether <code>M @ M.conj().T</code> is still the identity matrix, and explain why losing that minus sign breaks unitarity.</li>
+</ol>
+<hr />
+<h2 id="6-go-deeper-optional">6. Go Deeper <em>(Optional)</em></h2>
+<ul>
+<li><em>(Optional)</em> <strong><a href="https://quantum.country/">Quantum Country</a></strong>: Interactive spaced-repetition essays introducing qubits, amplitudes, and interference.</li>
+<li><em>(Optional)</em> <strong><a href="https://learning.quantum.ibm.com">IBM Quantum Learning</a></strong>: Single-system circuits and Hadamard interference experiments.</li>
+<li><em>(Optional)</em> <strong><a href="https://docs.manim.community/">Manim Community Documentation</a></strong>: Explore how the vector animations above are built in Python.</li>
+</ul>
+<hr />
+<h2 id="next-lesson">Next Lesson</h2>
+<p>Continue to <strong><a href="../2-2-double-slit-interference/">Lesson 2.2: The Double-Slit Experiment &amp; Which-Path Erasure</a></strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../module-2-overview/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Module 2: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Module 2: Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../2-2-double-slit-interference/" class="md-footer__link md-footer__link--next" aria-label="Next: 2.2 Double-Slit Interference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2.2 Double-Slit Interference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/widgets/math-core.js"></script>
+      
+        <script src="../../javascripts/widgets/complex-plane-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/phase-interference-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/matrix-playground.js"></script>
+      
+        <script src="../../javascripts/widgets/born-rule-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/physics-core.js"></script>
+      
+        <script src="../../javascripts/widgets/double-slit-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/polarizer-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/mach-zehnder-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/stern-gerlach-builder.js"></script>
+      
+        <script src="../../javascripts/widgets/uncertainty-tunnelling-lab.js"></script>
+      
+    
+  </body>
+</html>

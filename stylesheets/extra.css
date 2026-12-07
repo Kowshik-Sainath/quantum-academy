@@ -1,0 +1,54 @@
+/* Custom styling for Quantum Computing Academy */
+
+.lesson-meta {
+  border-left: 4px solid var(--md-accent-fg-color);
+  background-color: var(--md-code-bg-color);
+  padding: 1rem 1.25rem;
+  border-radius: 0.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.lesson-meta ul {
+  margin-bottom: 0;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.status-available {
+  background-color: rgba(0, 180, 140, 0.16);
+  color: #008a6b;
+  border: 1px solid rgba(0, 180, 140, 0.4);
+}
+
+[data-md-color-scheme="slate"] .status-available {
+  color: #4ce0b3;
+}
+
+.status-planned {
+  background-color: rgba(130, 130, 150, 0.15);
+  color: var(--md-default-fg-color--light);
+  border: 1px solid rgba(130, 130, 150, 0.3);
+}
+
+.colab-link {
+  display: inline-block;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.diagram-container {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.diagram-container svg {
+  max-width: 100%;
+  height: auto;
+}

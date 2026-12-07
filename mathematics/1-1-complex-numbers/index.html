@@ -1,0 +1,1971 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source, hands-on quantum computing course built for Python programmers.">
+      
+      
+      
+        <link rel="canonical" href="https://kowshik-sainath.github.io/quantum-academy/mathematics/1-1-complex-numbers/">
+      
+      
+        <link rel="prev" href="../module-1-overview/">
+      
+      
+        <link rel="next" href="../1-2-linear-algebra/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1.1 Complex Numbers & Phase - Quantum Computing Academy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/widgets.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lesson-11-complex-numbers-the-language-of-quantum-amplitudes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum Computing Academy" class="md-header__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Computing Academy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.1 Complex Numbers & Phase
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum Computing Academy" class="md-nav__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum Computing Academy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/how-to-use-this-course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Use This Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/module-0-orientation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0: Orientation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mathematics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-1-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Complex Numbers & Phase
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Complex Numbers & Phase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-does-quantum-computing-need-complex-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why Does Quantum Computing Need Complex Numbers?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cartesian-representation-basic-arithmetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cartesian Representation &amp; Basic Arithmetic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-conjugates-modulus-and-division" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Conjugates, Modulus, and Division
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Conjugates, Modulus, and Division">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-complex-plane-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: Complex Plane Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-polar-form-eulers-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Polar Form &amp; Euler's Formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Polar Form &amp; Euler&#39;s Formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-phase-angles-in-quantum-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Phase Angles in Quantum Gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-normalization-global-vs-relative-phase-and-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Normalization, Global vs. Relative Phase, and Interference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Normalization, Global vs. Relative Phase, and Interference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-phase-interference-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: Phase Interference Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-code-hands-on-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Code &amp; Hands-On Lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-2-linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Linear Algebra for Qubits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-3-probability-born-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Probability & the Born Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-4-supporting-math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Supporting Math
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-5-project-quantum-math-toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Project: QuantumMathToolkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantum Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quantum Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/module-2-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-1-classical-vs-quantum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Classical vs. Quantum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-2-double-slit-interference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Double-Slit Interference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-3-polarization-and-interferometers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Polarization & Interferometers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-4-stern-gerlach-and-measurement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Stern-Gerlach & Measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-5-uncertainty-and-tunnelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Uncertainty & Tunnelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-6-project-interference-simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Project: Interference Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/decoherence-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decoherence Preview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/module-2-recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 Recap & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-does-quantum-computing-need-complex-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why Does Quantum Computing Need Complex Numbers?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cartesian-representation-basic-arithmetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cartesian Representation &amp; Basic Arithmetic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-conjugates-modulus-and-division" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Conjugates, Modulus, and Division
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Conjugates, Modulus, and Division">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-complex-plane-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: Complex Plane Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-polar-form-eulers-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Polar Form &amp; Euler's Formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Polar Form &amp; Euler&#39;s Formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-phase-angles-in-quantum-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Phase Angles in Quantum Gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-normalization-global-vs-relative-phase-and-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Normalization, Global vs. Relative Phase, and Interference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Normalization, Global vs. Relative Phase, and Interference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-phase-interference-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: Phase Interference Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-code-hands-on-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Code &amp; Hands-On Lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="lesson-11-complex-numbers-the-language-of-quantum-amplitudes">Lesson 1.1: Complex Numbers — The Language of Quantum Amplitudes</h1>
+<div class="lesson-meta">
+<ul>
+<li><strong>Level:</strong> Beginner</li>
+<li><strong>Prerequisites:</strong> <a href="../../getting-started/module-0-orientation/">Module 0: Orientation</a>, basic Python, high-school algebra</li>
+<li><strong>Estimated time:</strong> 50–60 minutes</li>
+<li><strong>Learning objectives:</strong><ol>
+<li>Explain why classical non-negative probabilities cannot cancel out, and how <strong>complex probability amplitudes</strong> enable interference.</li>
+<li>Perform exact arithmetic (addition, subtraction, multiplication, and division) with complex numbers in <strong>Cartesian form</strong> <span class="arithmatex">\(z = a + bi\)</span>.</li>
+<li>Compute the <strong>complex conjugate</strong> <span class="arithmatex">\(z^*\)</span> and <strong>modulus squared</strong> <span class="arithmatex">\(|z|^2 = z^*z\)</span> to extract real probabilities from amplitudes.</li>
+<li>Convert between Cartesian and <strong>polar (Euler) form</strong> <span class="arithmatex">\(z = r e^{i\theta}\)</span> and connect key phase angles to standard quantum gates (<code>I</code>, <code>T</code>, <code>S</code>, <code>Z</code>).</li>
+<li>Distinguish unobservable <strong>global phase</strong> from physically measurable <strong>relative phase</strong> both visually and in NumPy.</li>
+</ol>
+</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-why-does-quantum-computing-need-complex-numbers">1. Why Does Quantum Computing Need Complex Numbers?</h2>
+<p><strong>Visual intuition first:</strong> Watch how classical probabilities live on a one-dimensional segment, whereas quantum amplitudes live in a two-dimensional plane carrying both length and phase angle.</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.1 — From 1-D Probabilities to the 2-D Complex Plane</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation expanding from a 1-D real line into the 2-D complex plane and plotting z = 3 + 2i with modulus and phase angle" controls="controls" poster="../../assets/animations/1_1_complex_plane.png" preload="none">
+<source src="../../assets/animations/1_1_complex_plane.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>A complex number <span class="arithmatex">\(z = a + bi\)</span> maps horizontally by <span class="arithmatex">\(a\)</span> and vertically by <span class="arithmatex">\(b\)</span>, encoding both arrow length <span class="arithmatex">\(|z|\)</span> and angle <span class="arithmatex">\(\theta\)</span> in a single number.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>ComplexPlane</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Starting from the 1-D real number line, we introduce the perpendicular imaginary axis to form the 2-D complex plane. Stepping <span class="arithmatex">\(a = 3\)</span> units right and <span class="arithmatex">\(b = 2\)</span> units up places <span class="arithmatex">\(z = 3 + 2i\)</span> at radius <span class="arithmatex">\(|z| = \sqrt{3^2 + 2^2} = \sqrt{13} \approx 3.61\)</span> and angle <span class="arithmatex">\(\theta = \operatorname{atan2}(2, 3) \approx 33.7^\circ\)</span>.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_1_complex.py"><code>animations/lesson_1_1_complex.py</code></a></li>
+</ul>
+</details>
+<p><strong>Plain English:</strong> In classical probability theory, every outcome carries a non-negative real number <span class="arithmatex">\(p \in [0, 1]\)</span>, and probabilities across all outcomes add up to <code>1</code>:</p>
+<div class="arithmatex">\[
+\sum_{x} p(x) = 1
+\]</div>
+<p>Because classical probabilities are never negative, combining two ways to reach an outcome can only <em>increase</em> its chance—probabilities can never cancel each other out.</p>
+<p>Quantum mechanics works one layer deeper. Instead of assigning probabilities directly, a quantum system assigns a complex <a href="../../resources/glossary/#amplitude">probability amplitude</a> <span class="arithmatex">\(\alpha \in \mathbb{C}\)</span> to each basis state. Every amplitude carries two pieces of information at once:</p>
+<ol>
+<li><strong>Magnitude (<span class="arithmatex">\(r = |\alpha|\)</span>):</strong> Controls how likely an outcome is upon <a href="../../resources/glossary/#measurement">measurement</a> (<span class="arithmatex">\(P = |\alpha|^2\)</span>).</li>
+<li><strong><a href="../../resources/glossary/#phase">Phase</a> (<span class="arithmatex">\(\theta = \arg(\alpha)\)</span>):</strong> Acts like the crest or trough of a wave. When two computational paths arrive at the same state, their complex amplitudes add <em>before</em> squaring. Opposing phases (<code>+1</code> and <code>-1</code>) cancel to zero (<strong>destructive interference</strong>), while matching phases reinforce (<strong>constructive interference</strong>).</li>
+</ol>
+<hr />
+<h2 id="2-cartesian-representation-basic-arithmetic">2. Cartesian Representation &amp; Basic Arithmetic</h2>
+<p><strong>Visual intuition first:</strong> See the geometric difference between adding two complex numbers (tip-to-tail parallelogram) and multiplying them (multiplying lengths and adding angles).</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.2 — Addition (Tip-to-Tail) vs. Multiplication (Scale + Rotate)</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation showing complex addition via tip-to-tail vectors and multiplication via scaling and angle addition" controls="controls" poster="../../assets/animations/1_1_complex_add_multiply.png" preload="none">
+<source src="../../assets/animations/1_1_complex_add_multiply.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Adding <span class="arithmatex">\(z_1 + z_2\)</span> stacks arrows tip-to-tail; multiplying <span class="arithmatex">\(z_1 \cdot z_2\)</span> multiplies their lengths and adds their phase angles.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>ComplexAddMultiply</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Vectors <span class="arithmatex">\(z_1 = 2 + i\)</span> and <span class="arithmatex">\(z_2 = 1 + 2i\)</span> add along a symmetric parallelogram to <span class="arithmatex">\(3 + 3i\)</span>. Multiplying <span class="arithmatex">\(z_1\)</span> by <span class="arithmatex">\(i\)</span> rotates it cleanly by <span class="arithmatex">\(+90^\circ\)</span> to <span class="arithmatex">\(-1 + 2i\)</span>, and multiplying <span class="arithmatex">\(z_1 \cdot z_2\)</span> scales length <span class="arithmatex">\(\sqrt{5}\cdot\sqrt{5} = 5\)</span> while adding angles <span class="arithmatex">\(26.6^\circ + 63.4^\circ = 90^\circ\)</span> to land at <span class="arithmatex">\(0 + 5i\)</span>.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_1_complex.py"><code>animations/lesson_1_1_complex.py</code></a></li>
+</ul>
+</details>
+<p><strong>Math:</strong> The imaginary unit <span class="arithmatex">\(i\)</span> is defined by:</p>
+<div class="arithmatex">\[
+i^2 = -1 \qquad (\text{written as } \texttt{1j} \text{ in Python})
+\]</div>
+<p>Any complex number <span class="arithmatex">\(z \in \mathbb{C}\)</span> in <strong>Cartesian (rectangular) form</strong> is:</p>
+<div class="arithmatex">\[
+z = a + bi
+\]</div>
+<p>where <span class="arithmatex">\(a = \text{Re}(z) \in \mathbb{R}\)</span> is the real part and <span class="arithmatex">\(b = \text{Im}(z) \in \mathbb{R}\)</span> is the imaginary part. Given <span class="arithmatex">\(z_1 = a + bi\)</span> and <span class="arithmatex">\(z_2 = c + di\)</span>:</p>
+<ul>
+<li><strong>Addition &amp; subtraction:</strong> Combine real and imaginary components separately:</li>
+</ul>
+<div class="arithmatex">\[
+(a + bi) \pm (c + di) = (a \pm c) + (b \pm d)i
+\]</div>
+<ul>
+<li><strong>Multiplication:</strong> Distribute and substitute <span class="arithmatex">\(i^2 = -1\)</span>:</li>
+</ul>
+<div class="arithmatex">\[
+(a + bi)(c + di) = ac + adi + bci + bdi^2 = (ac - bd) + (ad + bc)i
+\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Worked Example — Cartesian Multiplication</p>
+<p>Let <span class="arithmatex">\(z_1 = 2 + 3i\)</span> and <span class="arithmatex">\(z_2 = 1 - 4i\)</span>. Expanding term by term:</p>
+<div class="arithmatex">\[
+z_1 \cdot z_2 = (2)(1) + (2)(-4i) + (3i)(1) + (3i)(-4i) = 2 - 8i + 3i - 12(-1) = 14 - 5i.
+\]</div>
+</div>
+<hr />
+<h2 id="3-conjugates-modulus-and-division">3. Conjugates, Modulus, and Division</h2>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.3 — Complex Conjugate Reflection &amp; Squared Modulus</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation reflecting z across the real axis to z* and multiplying z by z* to obtain |z|^2 on the real axis" controls="controls" poster="../../assets/animations/1_1_conjugate_and_modulus.png" preload="none">
+<source src="../../assets/animations/1_1_conjugate_and_modulus.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Conjugating <span class="arithmatex">\(z\)</span> mirrors it across the Real axis so <span class="arithmatex">\(z \cdot z^*\)</span> cancels opposite angles and produces the non-negative real number <span class="arithmatex">\(|z|^2\)</span>.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>ConjugateAndModulus</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> <span class="arithmatex">\(z = 2 + 1.5i\)</span> sits at <span class="arithmatex">\(+36.9^\circ\)</span> above the Real axis, while its conjugate <span class="arithmatex">\(z^* = 2 - 1.5i\)</span> mirrors below at <span class="arithmatex">\(-36.9^\circ\)</span>. Multiplying <span class="arithmatex">\(z \cdot z^*\)</span> adds the opposite angles to <span class="arithmatex">\(0^\circ\)</span>, landing on the positive Real axis at <span class="arithmatex">\(|z|^2 = 6.25\)</span>.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_1_complex.py"><code>animations/lesson_1_1_complex.py</code></a></li>
+</ul>
+</details>
+<p><strong>Plain English &amp; Math:</strong></p>
+<ul>
+<li><strong><a href="../../resources/glossary/#conjugate">Complex Conjugate</a> (<span class="arithmatex">\(z^*\)</span> or <span class="arithmatex">\(\overline{z}\)</span>):</strong> Negate the imaginary part to reflect across the real axis:</li>
+</ul>
+<div class="arithmatex">\[
+z^* = a - bi
+\]</div>
+<p>Notice that conjugation distributes across sums and products: <span class="arithmatex">\((z_1 + z_2)^* = z_1^* + z_2^*\)</span> and <span class="arithmatex">\((z_1 z_2)^* = z_1^* z_2^*\)</span>.</p>
+<ul>
+<li><strong><a href="../../resources/glossary/#modulus">Modulus</a> (<span class="arithmatex">\(|z|\)</span>):</strong> The Euclidean distance from <span class="arithmatex">\((0, 0)\)</span> to <span class="arithmatex">\((a, b)\)</span>:</li>
+</ul>
+<div class="arithmatex">\[
+|z| = \sqrt{z \cdot z^*} = \sqrt{(a + bi)(a - bi)} = \sqrt{a^2 + b^2}
+\]</div>
+<p>Squaring removes the root, guaranteeing a non-negative real probability weight:</p>
+<div class="arithmatex">\[
+|z|^2 = z^* z = a^2 + b^2 \ge 0
+\]</div>
+<ul>
+<li><strong>Division:</strong> Multiply top and bottom by the denominator's conjugate so the denominator becomes a real number:</li>
+</ul>
+<div class="arithmatex">\[
+\frac{z_1}{z_2} = \frac{z_1 z_2^*}{z_2 z_2^*} = \frac{z_1 z_2^*}{|z_2|^2}
+\]</div>
+<h3 id="interactive-widget-complex-plane-explorer">Interactive Widget: Complex Plane Explorer</h3>
+<p>Drag the gold handle <span class="arithmatex">\(z\)</span> across the plane to inspect <span class="arithmatex">\(a+bi\)</span>, <span class="arithmatex">\(|z|\)</span>, angle <span class="arithmatex">\(\theta\)</span>, conjugate <span class="arithmatex">\(\bar{z}\)</span>, <span class="arithmatex">\(z^2\)</span>, and <span class="arithmatex">\(|z|^2\)</span> live.</p>
+<div data-qca-widget="complex-plane"></div>
+<noscript>
+  <p><em>Interactive Complex Plane Explorer requires JavaScript. Enable JavaScript to drag \(z\) live, or run Lab 1.1 in Colab.</em></p>
+</noscript>
+
+<hr />
+<h2 id="4-polar-form-eulers-formula">4. Polar Form &amp; Euler's Formula</h2>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.4 — Synchronized Unit Circle &amp; Wave View of Euler's Formula</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Synchronized animation tracing e^(i theta) on the unit circle alongside cos(theta) and sin(theta) waves ending at e^(i pi) = -1" controls="controls" poster="../../assets/animations/1_1_euler_formula.png" preload="none">
+<source src="../../assets/animations/1_1_euler_formula.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>As <span class="arithmatex">\(\theta\)</span> increases, <span class="arithmatex">\(e^{i\theta}\)</span> sweeps around the unit circle while its real and imaginary projections trace <span class="arithmatex">\(\cos\theta\)</span> and <span class="arithmatex">\(\sin\theta\)</span>, passing <span class="arithmatex">\(T\)</span> (<span class="arithmatex">\(\pi/4\)</span>), <span class="arithmatex">\(S\)</span> (<span class="arithmatex">\(\pi/2\)</span>), and <span class="arithmatex">\(Z\)</span> (<span class="arithmatex">\(\pi\)</span>).</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>EulerFormula</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> On the left, a unit-length arrow sweeps counter-clockwise from <span class="arithmatex">\(\theta = 0\)</span> through <span class="arithmatex">\(\pi/4\)</span>, <span class="arithmatex">\(\pi/2\)</span>, and <span class="arithmatex">\(\pi\)</span>. On the right, synchronized waves trace <span class="arithmatex">\(\cos\theta\)</span> (horizontal projection) and <span class="arithmatex">\(\sin\theta\)</span> (vertical projection), culminating at <span class="arithmatex">\(e^{i\pi} = -1\)</span> (<span class="arithmatex">\(e^{i\pi} + 1 = 0\)</span>).</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_1_complex.py"><code>animations/lesson_1_1_complex.py</code></a></li>
+</ul>
+</details>
+<p><strong>Plain English &amp; Math:</strong> Writing a complex number by radius <span class="arithmatex">\(r = |z|\)</span> and angle <span class="arithmatex">\(\theta = \operatorname{atan2}(b, a)\)</span> gives <span class="arithmatex">\(a = r\cos\theta\)</span> and <span class="arithmatex">\(b = r\sin\theta\)</span>. Using <strong>Euler's formula</strong>:</p>
+<div class="arithmatex">\[
+e^{i\theta} = \cos\theta + i\sin\theta
+\]</div>
+<p>every complex number takes the compact <strong>polar form</strong> <span class="arithmatex">\(z = r e^{i\theta}\)</span>. Multiplication becomes effortless:</p>
+<div class="arithmatex">\[
+z_1 z_2 = (r_1 e^{i\theta_1})(r_2 e^{i\theta_2}) = (r_1 r_2) e^{i(\theta_1 + \theta_2)}
+\]</div>
+<p>Multiplying any amplitude by <span class="arithmatex">\(e^{i\theta}\)</span> rotates it counter-clockwise by <span class="arithmatex">\(\theta\)</span> radians without changing its magnitude.</p>
+<h3 id="key-phase-angles-in-quantum-gates">Key Phase Angles in Quantum Gates</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Angle <span class="arithmatex">\(\theta\)</span></th>
+<th style="text-align: left;">Polar Form <span class="arithmatex">\(e^{i\theta}\)</span></th>
+<th style="text-align: left;">Cartesian Form</th>
+<th style="text-align: left;">Quantum Gate Connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(0\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(e^{i \cdot 0}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(1\)</span></td>
+<td style="text-align: left;">Identity (<code>I</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(\pi/4\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(e^{i\pi/4}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(\frac{1 + i}{\sqrt{2}}\)</span></td>
+<td style="text-align: left;"><code>T</code> gate (<span class="arithmatex">\(\pi/8\)</span> gate)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(\pi/2\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(e^{i\pi/2}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(i\)</span></td>
+<td style="text-align: left;"><code>S</code> gate (Phase gate)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(\pi\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(e^{i\pi}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(-1\)</span></td>
+<td style="text-align: left;">Pauli-<code>Z</code> gate (Phase flip)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(-\pi/2\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(e^{-i\pi/2}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(-i\)</span></td>
+<td style="text-align: left;"><code>S†</code> gate</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-normalization-global-vs-relative-phase-and-interference">5. Normalization, Global vs. Relative Phase, and Interference</h2>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.5 — Relative Phase Sweeping Probability Between 100% and 0%</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Synchronized animation showing two length-0.5 amplitudes interfering as relative phase sweeps from 0 to 360 degrees alongside the cos-squared probability curve" controls="controls" poster="../../assets/animations/1_1_phase_vs_magnitude.png" preload="none">
+<source src="../../assets/animations/1_1_phase_vs_magnitude.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Two equal-magnitude amplitudes (<span class="arithmatex">\(0.5\)</span>) align constructively at <span class="arithmatex">\(\varphi = 0^\circ\)</span> (<span class="arithmatex">\(100\%\)</span> probability) and cancel completely at <span class="arithmatex">\(\varphi = 180^\circ\)</span> (<span class="arithmatex">\(0\%\)</span> probability).</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>PhaseVsMagnitude</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> On the left, two length-<span class="arithmatex">\(0.5\)</span> arrows add tip-to-tail as relative phase <span class="arithmatex">\(\varphi\)</span> sweeps from <span class="arithmatex">\(0^\circ\)</span> to <span class="arithmatex">\(360^\circ\)</span>. On the right, the curve <span class="arithmatex">\(P(\varphi) = |0.5 + 0.5 e^{i\varphi}|^2\)</span> drops smoothly from <span class="arithmatex">\(100\%\)</span> at <span class="arithmatex">\(0^\circ\)</span> to <span class="arithmatex">\(0\%\)</span> at <span class="arithmatex">\(180^\circ\)</span> and climbs back to <span class="arithmatex">\(100\%\)</span> at <span class="arithmatex">\(360^\circ\)</span>.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_1_complex.py"><code>animations/lesson_1_1_complex.py</code></a></li>
+</ul>
+</details>
+<p>A single-qubit state <span class="arithmatex">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\)</span> must obey the <a href="../../resources/glossary/#normalization">normalization</a> rule:</p>
+<div class="arithmatex">\[
+|\alpha|^2 + |\beta|^2 = 1
+\]</div>
+<ul>
+<li><strong><a href="../../resources/glossary/#global-phase">Global Phase</a>:</strong> Multiplying the entire state by <span class="arithmatex">\(e^{i\gamma}\)</span> produces <span class="arithmatex">\(|\psi'\rangle = e^{i\gamma}|\psi\rangle\)</span>. Since <span class="arithmatex">\(|e^{i\gamma}\alpha|^2 = |e^{i\gamma}|^2 |\alpha|^2 = 1 \cdot |\alpha|^2\)</span>, global phase is <strong>completely unobservable</strong> by any measurement.</li>
+<li><strong><a href="../../resources/glossary/#relative-phase">Relative Phase</a>:</strong> The phase difference <em>between</em> <span class="arithmatex">\(\alpha\)</span> and <span class="arithmatex">\(\beta\)</span>—such as <span class="arithmatex">\(|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)\)</span> vs. <span class="arithmatex">\(|-\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle)\)</span>—is physically observable via interference and subsequent gates (like <code>H</code>).</li>
+</ul>
+<h3 id="interactive-widget-phase-interference-explorer">Interactive Widget: Phase Interference Explorer</h3>
+<div data-qca-widget="phase-interference"></div>
+<noscript>
+  <p><em>Interactive Phase Interference Explorer requires JavaScript. Enable JavaScript to adjust phases live.</em></p>
+</noscript>
+
+<div class="admonition warning">
+<p class="admonition-title">Common misconception</p>
+<p><strong>Myth:</strong> <em>"Complex numbers let a qubit store infinitely many bits of data we can read out directly."</em><br />
+<strong>Reality:</strong> Measuring a qubit still yields only one classical bit (<code>0</code> or <code>1</code>). Complex phases matter because they let amplitudes from different computational paths interfere <em>before</em> measurement.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Try it</p>
+<p>In the Phase Interference widget above, set <span class="arithmatex">\(\varphi_1 = 0^\circ\)</span> and <span class="arithmatex">\(\varphi_2 = 90^\circ\)</span>. Why do two perpendicular arrows of length <span class="arithmatex">\(0.5\)</span> produce <span class="arithmatex">\(50\%\)</span> probability?</p>
+</div>
+<hr />
+<h2 id="6-code-hands-on-lab">6. Code &amp; Hands-On Lab</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># 1. Cartesian &amp; Polar arithmetic</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">z1</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="n">j</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">z2</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span><span class="n">j</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"z1 * z2 ="</span><span class="p">,</span> <span class="n">z1</span> <span class="o">*</span> <span class="n">z2</span><span class="p">,</span> <span class="s2">"| z1 / z2 ="</span><span class="p">,</span> <span class="n">z1</span> <span class="o">/</span> <span class="n">z2</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Modulus |z1| ="</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z1</span><span class="p">),</span> <span class="s2">"| Phase (rad) ="</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">z1</span><span class="p">))</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># 2. Verify Euler's Identity: e^(i*pi) + 1 = 0</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Euler residual:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># 3. Normalize an arbitrary raw state</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">raw_alpha</span><span class="p">,</span> <span class="n">raw_beta</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">3</span><span class="n">j</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">raw_alpha</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">raw_beta</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span> <span class="o">=</span> <span class="n">raw_alpha</span> <span class="o">/</span> <span class="n">norm</span><span class="p">,</span> <span class="n">raw_beta</span> <span class="o">/</span> <span class="n">norm</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P(0)=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, P(1)=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">beta</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="colab-link">
+  <a href="https://colab.research.google.com/github/Kowshik-Sainath/quantum-academy/blob/main/notebooks/01a_complex_numbers.ipynb" target="_blank" rel="noopener">
+    <img src="../../assets/open-in-colab.svg" alt="Open in Colab">
+  </a>
+</div>
+
+<hr />
+<h2 id="7-quiz-coding-challenges">7. Quiz &amp; Coding Challenges</h2>
+<h3 id="quiz-click-to-reveal-answers">Quiz (Click to Reveal Answers)</h3>
+<details class="question">
+<summary>1. What is the geometric effect of multiplying any complex number <span class="arithmatex">\(z\)</span> by <span class="arithmatex">\(i = e^{i\pi/2}\)</span>?</summary>
+<p>It keeps the length <span class="arithmatex">\(|z|\)</span> unchanged and rotates <span class="arithmatex">\(z\)</span> counter-clockwise by <span class="arithmatex">\(90^\circ\)</span> (<span class="arithmatex">\(\pi/2\)</span> radians) around the origin.</p>
+</details>
+<details class="question">
+<summary>2. Compute <span class="arithmatex">\((2 + 3i)(1 - 4i)\)</span> by hand.</summary>
+<p><span class="arithmatex">\(2(1) + 2(-4i) + 3i(1) + 3i(-4i) = 2 - 8i + 3i - 12(-1) = 14 - 5i\)</span>.</p>
+</details>
+<details class="question">
+<summary>3. If two computational paths land on state <span class="arithmatex">\(|1\rangle\)</span> with amplitudes <span class="arithmatex">\(0.5\)</span> and <span class="arithmatex">\(-0.5\)</span>, what is the probability of measuring <code>1</code>?</summary>
+<p>First add the amplitudes: <span class="arithmatex">\(0.5 + (-0.5) = 0\)</span>. Then square the modulus: <span class="arithmatex">\(|0|^2 = 0\)</span> (<span class="arithmatex">\(0\%\)</span> probability).</p>
+</details>
+<details class="question">
+<summary>4. Which quantum gate applies a phase of <span class="arithmatex">\(e^{i\pi/4}\)</span> to <span class="arithmatex">\(|1\rangle\)</span>, and which applies <span class="arithmatex">\(e^{i\pi/2} = i\)</span>?</summary>
+<p>The <code>T</code> gate applies <span class="arithmatex">\(e^{i\pi/4}\)</span> and the <code>S</code> gate applies <span class="arithmatex">\(e^{i\pi/2} = i\)</span> (while Pauli-<code>Z</code> applies <span class="arithmatex">\(e^{i\pi} = -1\)</span>).</p>
+</details>
+<details class="question">
+<summary>5. Can any measurement distinguish <span class="arithmatex">\(\frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)\)</span> from <span class="arithmatex">\(\frac{e^{i\pi/3}}{\sqrt{2}}(|0\rangle + |1\rangle)\)</span>?</summary>
+<p><strong>No.</strong> They differ only by an overall global phase <span class="arithmatex">\(e^{i\pi/3}\)</span>, which disappears when taking squared moduli and leaves all measurement statistics identical.</p>
+</details>
+<h3 id="coding-challenges">Coding Challenges</h3>
+<ol>
+<li><strong>Roots of unity:</strong> Write a Python loop using <code>np.exp(2j * np.pi * k / 8)</code> for <code>k = 0..7</code>, plot the 8 points on the complex unit circle, and verify their sum equals <code>0</code>.</li>
+<li><strong>Division by conjugation:</strong> Implement <code>complex_div(z1, z2)</code> without using Python's <code>/</code> operator on complex numbers—compute <code>(z1 * np.conj(z2)) / (np.real(z2 * np.conj(z2)))</code> and verify it matches <code>z1 / z2</code>.</li>
+</ol>
+<hr />
+<h2 id="8-go-deeper-optional">8. Go Deeper <em>(Optional)</em></h2>
+<ul>
+<li><em>(Optional)</em> <strong><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab">3Blue1Brown — Essence of Linear Algebra</a></strong>: Geometric intuition for rotations and transformations.</li>
+<li><em>(Optional)</em> <strong><a href="https://docs.manim.community/">Manim Community Documentation</a></strong>: Official reference for building mathematical animations in Python.</li>
+<li><em>(Optional)</em> <strong><a href="https://learning.quantum.ibm.com">IBM Quantum Learning</a></strong>: Self-paced quantum information courses.</li>
+</ul>
+<hr />
+<h2 id="next-lesson">Next Lesson</h2>
+<p>Continue to <strong><a href="../1-2-linear-algebra/">Lesson 1.2: Linear Algebra for Qubits &amp; Gates</a></strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../module-1-overview/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Module 1: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Module 1: Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../1-2-linear-algebra/" class="md-footer__link md-footer__link--next" aria-label="Next: 1.2 Linear Algebra for Qubits">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                1.2 Linear Algebra for Qubits
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/widgets/math-core.js"></script>
+      
+        <script src="../../javascripts/widgets/complex-plane-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/phase-interference-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/matrix-playground.js"></script>
+      
+        <script src="../../javascripts/widgets/born-rule-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/physics-core.js"></script>
+      
+        <script src="../../javascripts/widgets/double-slit-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/polarizer-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/mach-zehnder-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/stern-gerlach-builder.js"></script>
+      
+        <script src="../../javascripts/widgets/uncertainty-tunnelling-lab.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1723 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source, hands-on quantum computing course built for Python programmers.">
+      
+      
+      
+        <link rel="canonical" href="https://kowshik-sainath.github.io/quantum-academy/quantum-foundations/2-4-stern-gerlach-and-measurement/">
+      
+      
+        <link rel="prev" href="../2-3-polarization-and-interferometers/">
+      
+      
+        <link rel="next" href="../2-5-uncertainty-and-tunnelling/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>2.4 Stern-Gerlach & Measurement - Quantum Computing Academy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/widgets.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lesson-24-stern-gerlach-quantum-measurement" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum Computing Academy" class="md-header__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Computing Academy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.4 Stern-Gerlach & Measurement
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum Computing Academy" class="md-nav__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum Computing Academy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/how-to-use-this-course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Use This Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/module-0-orientation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0: Orientation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mathematics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/module-1-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-1-complex-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Complex Numbers & Phase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-2-linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Linear Algebra for Qubits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-3-probability-born-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Probability & the Born Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-4-supporting-math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Supporting Math
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-5-project-quantum-math-toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Project: QuantumMathToolkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantum Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quantum Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-2-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-classical-vs-quantum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Classical vs. Quantum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-double-slit-interference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Double-Slit Interference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-polarization-and-interferometers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Polarization & Interferometers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Stern-Gerlach & Measurement
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Stern-Gerlach & Measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-two-discrete-spots-instead-of-a-continuous-band" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Two Discrete Spots Instead of a Continuous Band
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sequential-filters-measuring-x-erases-certainty-about-z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sequential Filters: Measuring X Erases Certainty About Z
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-orthogonal-projection-collapse-the-factor-of-2-angle-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Orthogonal Projection, Collapse &amp; the Factor-of-2 Angle Rule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Orthogonal Projection, Collapse &amp; the Factor-of-2 Angle Rule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crucial-geometry-comparison-polarization-vs-spin-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crucial Geometry Comparison: Polarization θ vs. Spin-1/2 α
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-sequential-stern-gerlach-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: Sequential Stern-Gerlach Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-code-hands-on-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Code &amp; Hands-On Lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-uncertainty-and-tunnelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Uncertainty & Tunnelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-project-interference-simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Project: Interference Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoherence-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decoherence Preview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-2-recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 Recap & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-two-discrete-spots-instead-of-a-continuous-band" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Two Discrete Spots Instead of a Continuous Band
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sequential-filters-measuring-x-erases-certainty-about-z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sequential Filters: Measuring X Erases Certainty About Z
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-orthogonal-projection-collapse-the-factor-of-2-angle-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Orthogonal Projection, Collapse &amp; the Factor-of-2 Angle Rule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Orthogonal Projection, Collapse &amp; the Factor-of-2 Angle Rule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crucial-geometry-comparison-polarization-vs-spin-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crucial Geometry Comparison: Polarization θ vs. Spin-1/2 α
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interactive-widget-sequential-stern-gerlach-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Widget: Sequential Stern-Gerlach Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-code-hands-on-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Code &amp; Hands-On Lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-quiz-coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Quiz &amp; Coding Challenges
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Quiz &amp; Coding Challenges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quiz-click-to-reveal-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz (Click to Reveal Answers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coding-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coding Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-go-deeper-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Go Deeper (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="lesson-24-stern-gerlach-quantum-measurement">Lesson 2.4: Stern-Gerlach &amp; Quantum Measurement</h1>
+<div class="lesson-meta">
+<ul>
+<li><strong>Level:</strong> Beginner</li>
+<li><strong>Prerequisites:</strong> <a href="../2-3-polarization-and-interferometers/">Lesson 2.3: Polarization &amp; Interferometers</a></li>
+<li><strong>Estimated time:</strong> 40–50 minutes</li>
+<li><strong>Learning objectives:</strong><ol>
+<li>Contrast classical continuous magnetic deflection with <strong>discrete spin quantization</strong> (<code>+Z</code> and <code>-Z</code>).</li>
+<li>Compute transmission through sequential Stern-Gerlach filters (<code>Z → X → Z</code>) using <code>2×2</code> <a href="../../resources/glossary/#projector">projectors</a> and explain why <code>X</code> measurement erases prior <code>Z</code> certainty.</li>
+<li>Distinguish polarization angle <span class="arithmatex">\(\theta\)</span> (<code>cos² θ</code>, orthogonal at <code>90°</code>) from spin-1/2 Bloch angle <span class="arithmatex">\(\alpha\)</span> (<code>cos²(α/2)</code>, orthogonal at <code>180°</code>).</li>
+<li>State the standard Born-rule &amp; state-update formalism neutrally while noting that quantum interpretations differ on physical collapse.</li>
+</ol>
+</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-two-discrete-spots-instead-of-a-continuous-band">1. Two Discrete Spots Instead of a Continuous Band</h2>
+<p><strong>Visual intuition first:</strong> In 1922, Otto Stern and Walther Gerlach fired neutral silver atoms through an inhomogeneous magnetic field (<code>SG-Z</code>). Instead of a continuous vertical smear, every atom landed cleanly in <strong>only two spots</strong>.</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 2.12 — Stern-Gerlach: Classical Smear vs. Two Discrete Spots</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation contrasting classical continuous vertical magnet deflection against the actual quantum observation of only two discrete +Z and -Z spots" controls="controls" poster="../../assets/animations/2_4_stern_gerlach_discrete.png" preload="none">
+<source src="../../assets/animations/2_4_stern_gerlach_discrete.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Classically, randomly tilted atomic magnets should paint a continuous vertical band. Experimentally, silver atoms deflect to only two discrete outcomes—the exact origin of a physical <a href="../../resources/glossary/#qubit">qubit</a> (<code>|+Z⟩ ≡ |0⟩</code> and <code>|-Z⟩ ≡ |1⟩</code>).</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>SternGerlachDiscrete</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Top row: classical randomly oriented dipoles fan smoothly across the detector screen. Bottom row: silver atoms emerging from an <code>SG-Z</code> magnet split sharply into only <code>+Z</code> (<code>|0⟩</code>) and <code>-Z</code> (<code>|1⟩</code>) beams with empty space between them.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_2_4.py"><code>animations/lesson_2_4.py</code></a></li>
+</ul>
+</details>
+<hr />
+<h2 id="2-sequential-filters-measuring-x-erases-certainty-about-z">2. Sequential Filters: Measuring <code>X</code> Erases Certainty About <code>Z</code></h2>
+<p><strong>Visual intuition first:</strong> Watch what happens when you cascade Stern-Gerlach filters. Sending <code>|+Z⟩</code> atoms straight into a <code>-Z</code> filter blocks <code>100%</code> of them (<code>0%</code> survives). Inserting an <code>X+</code> filter in between unlocks <strong><code>25%</code> survival</strong> through <code>-Z</code>!</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 2.13 — Measuring X Resets Prior Z Knowledge</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation showing Z+ followed by Z- gives 0% transmission, then inserting an X+ filter between them allows 25% of |+Z&gt; atoms to exit -Z" controls="controls" poster="../../assets/animations/2_4_sequential_sg_erases_z.png" preload="none">
+<source src="../../assets/animations/2_4_sequential_sg_erases_z.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Passing <code>|+Z⟩</code> through <code>SG-X (+)</code> prepares <code>|+X⟩ = (|+Z⟩ + |-Z⟩)/√2</code>, erasing memory of the earlier <code>Z</code> measurement so <code>25%</code> of the <code>|+Z⟩</code> beam (<code>12.5%</code> from an unpolarized oven) now exits <code>|-Z⟩</code>.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>SequentialSGErasesZ</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> <code>|+Z⟩</code> atoms entering <code>SG-Z (-Z)</code> have <code>0%</code> chance of exiting. Slipping an <code>SG-X (+X)</code> filter between them selects <code>|+X⟩</code> (<code>50%</code> survival), which is a 50/50 superposition of <code>|+Z⟩</code> and <code>|-Z⟩</code>—so <code>50% × 50% = 25%</code> now exits <code>-Z</code>!</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_2_4.py"><code>animations/lesson_2_4.py</code></a></li>
+</ul>
+</details>
+<hr />
+<h2 id="3-orthogonal-projection-collapse-the-factor-of-2-angle-rule">3. Orthogonal Projection, Collapse &amp; the Factor-of-2 Angle Rule</h2>
+<p><strong>Visual intuition first:</strong> Every measurement device defines an orthonormal basis <code>{|u₀⟩, |u₁⟩}</code> (its <a href="../../resources/glossary/#eigenstate">eigenstates</a>). Watch the standard measurement rule geometrically: project the state vector onto each basis axis, square the length for probability, and update the state to that eigenstate.</p>
+<figure class="qca-figure">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 2.14 — Measurement Rule: Orthogonal Projection &amp; Born Rule</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video aria-label="Animation projecting a state vector |psi&gt; orthogonally onto orthonormal basis vectors |u0&gt; and |u1&gt;, showing squared lengths as probabilities" controls="controls" poster="../../assets/animations/2_4_eigenstates_and_projectors.png" preload="none">
+<source src="../../assets/animations/2_4_eigenstates_and_projectors.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption">
+<p>Projecting <span class="arithmatex">\(|\psi\rangle\)</span> with <span class="arithmatex">\(P_i = |u_i\rangle\langle u_i|\)</span> gives probability <span class="arithmatex">\(p_i = |\langle u_i|\psi\rangle|^2\)</span> and updated post-measurement state <span class="arithmatex">\(P_i|\psi\rangle/\sqrt{p_i} = |u_i\rangle\)</span>.</p>
+</figcaption>
+</figure>
+<details class="note">
+<summary>Transcript &amp; Manim source (<code>EigenstatesAndProjectors</code>)</summary>
+<ul>
+<li><strong>Walkthrough:</strong> Given basis <code>{|u₀⟩, |u₁⟩}</code>, dashed orthogonal drops from <code>|ψ⟩</code> give <code>|&lt;u₀|ψ&gt;|²</code> and <code>|&lt;u₁|ψ&gt;|²</code>. When <code>u₀</code> is observed, the standard state-update rule replaces <code>|ψ⟩</code> with normalized <code>P₀|ψ⟩ = |u₀⟩</code>.</li>
+<li><strong>Source:</strong> <a href="https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_2_4.py"><code>animations/lesson_2_4.py</code></a></li>
+</ul>
+</details>
+<p><strong>Plain English &amp; Measurement Rule:</strong> In the standard formalism of quantum mechanics, observing an outcome associated with eigenstate <code>|u_i⟩</code> occurs with probability <code>p_i = |⟨u_i|ψ⟩|²</code>, and afterward the state is updated to <code>|u_i⟩</code> (<strong>state collapse</strong> / projection rule). <em>(Quantum interpretations differ on what happens physically during collapse—for example, whether collapse is a physical discontinuity, an apparent branching via environment entanglement, or an update of an observer's information—and all standard interpretations yield identical experimental predictions for sequential filters.)</em></p>
+<h3 id="crucial-geometry-comparison-polarization-vs-spin-12">Crucial Geometry Comparison: Polarization <code>θ</code> vs. Spin-1/2 <code>α</code></h3>
+<p>Why do horizontal and vertical polarizers sit <strong><code>90°</code> apart</strong> in physical space, whereas <code>+Z</code> and <code>-Z</code> spins sit <strong><code>180°</code> apart</strong> in physical space?</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Physical System</th>
+<th style="text-align: left;">Orthogonal States in 3-D Space</th>
+<th style="text-align: left;">Transmission Law</th>
+<th style="text-align: left;"><code>45°</code> Rotation Result</th>
+<th style="text-align: left;"><code>90°</code> Rotation Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Linear Polarizer</strong> (angle <span class="arithmatex">\(\theta\)</span>)</td>
+<td style="text-align: left;"><code>0°</code> and <code>90°</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(\cos^2(\theta)\)</span></td>
+<td style="text-align: left;"><code>50%</code></td>
+<td style="text-align: left;"><code>0%</code> (orthogonal!)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stern-Gerlach / Bloch Sphere</strong> (angle <span class="arithmatex">\(\alpha\)</span>)</td>
+<td style="text-align: left;"><code>0°</code> (<code>+Z</code>) and <code>180°</code> (<code>-Z</code>)</td>
+<td style="text-align: left;"><span class="arithmatex">\(\cos^2(\alpha / 2)\)</span></td>
+<td style="text-align: left;"><code>cos²(22.5°) ≈ 85.4%</code></td>
+<td style="text-align: left;"><code>cos²(45°) = 50%</code> (<code>X</code> basis!)</td>
+</tr>
+</tbody>
+</table>
+<p>Notice the shared mathematics! Both live on a 2-D complex state space (a qubit): for spin-1/2 (and the Bloch sphere), physical rotation angle <span class="arithmatex">\(\alpha\)</span> maps to Hilbert-space angle <span class="arithmatex">\(\alpha/2\)</span>, which is why rotating an <code>SG</code> magnet by <code>90°</code> takes you from <code>Z</code> to the mutually unbiased <code>X</code> basis rather than <code>-Z</code>.</p>
+<h3 id="interactive-widget-sequential-stern-gerlach-builder">Interactive Widget: Sequential Stern-Gerlach Builder</h3>
+<div data-qca-widget="stern-gerlach"></div>
+<noscript>
+  <p><em>Interactive Stern-Gerlach Builder requires JavaScript. Enable JavaScript to test Z, X, Y filter chains live.</em></p>
+</noscript>
+
+<hr />
+<h2 id="4-code-hands-on-lab">4. Code &amp; Hands-On Lab</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ket_z_plus</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ket_x_plus</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">ket_z_minus</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Project |+Z&gt; -&gt; |+X&gt; -&gt; |-Z&gt;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">p_stage2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">ket_x_plus</span><span class="p">,</span> <span class="n">ket_z_plus</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">p_stage3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">ket_z_minus</span><span class="p">,</span> <span class="n">ket_x_plus</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Stage probs from |+Z&gt;: X+ = </span><span class="si">{</span><span class="n">p_stage2</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, then Z- = </span><span class="si">{</span><span class="n">p_stage3</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, combined = </span><span class="si">{</span><span class="n">p_stage2</span><span class="o">*</span><span class="n">p_stage3</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="colab-link">
+  <a href="https://colab.research.google.com/github/Kowshik-Sainath/quantum-academy/blob/main/notebooks/02b_polarization_and_stern_gerlach.ipynb" target="_blank" rel="noopener">
+    <img src="../../assets/open-in-colab.svg" alt="Open Lab 02b in Colab">
+  </a>
+</div>
+
+<hr />
+<h2 id="5-quiz-coding-challenges">5. Quiz &amp; Coding Challenges</h2>
+<h3 id="quiz-click-to-reveal-answers">Quiz (Click to Reveal Answers)</h3>
+<details class="question">
+<summary>1. What did the 1922 Stern-Gerlach experiment prove about atomic magnetic moments?</summary>
+<p>Angular momentum along any measurement axis (<code>Z</code>, <code>X</code>, or <code>Y</code>) is <strong>quantized</strong> into discrete values (<code>+1</code> or <code>-1</code> for spin-1/2 silver atoms) rather than taking a continuous range.</p>
+</details>
+<details class="question">
+<summary>2. Unpolarized atoms enter <code>SG-Z (+Z) → SG-X (+X) → SG-Z (-Z)</code>. What fraction exits the final <code>-Z</code> port?</summary>
+<p><code>0.5 × 0.5 × 0.5 = 0.125</code> (<code>12.5%</code>, or <code>1/8</code>). If the beam already starts in <code>|+Z⟩</code>, the fraction is <code>0.25</code> (<code>25%</code>).</p>
+</details>
+<details class="question">
+<summary>3. If you follow <code>SG-X (+X)</code> directly with another <code>SG-X (+X)</code> without any <code>Z</code> magnet in between, what fraction passes the second <code>SG-X (+X)</code>?</summary>
+<p><code>100%</code> of the atoms that exited the first <code>SG-X (+X)</code>! Repeating the same measurement axis yields the same outcome deterministically.</p>
+</details>
+<details class="question">
+<summary>4. If you rotate a Stern-Gerlach magnet by <code>90°</code> from <code>+Z</code> (into <code>+X</code>), what is the transmission probability for <code>|+Z⟩</code> atoms? What if you rotate a linear polarizer by <code>90°</code>?</summary>
+<p>Spin-1/2 <code>SG</code>: <code>cos²(90°/2) = 50%</code>. Linear polarizer: <code>cos²(90°) = 0%</code>.</p>
+</details>
+<details class="question">
+<summary>5. Why do physicists say <code>Z</code> and <code>X</code> spin observables do not commute (<code>[Z, X] ≠ 0</code>)?</summary>
+<p>Measuring <code>Z</code> projects the state onto <code>{|+Z⟩, |-Z⟩}</code> while measuring <code>X</code> projects onto <code>{|+X⟩, |-X⟩}</code>. They have no common eigenstates, so performing <code>Z</code> then <code>X</code> prepares a different state from performing <code>X</code> then <code>Z</code>, making certainty in both simultaneously impossible.</p>
+</details>
+<h3 id="coding-challenges">Coding Challenges</h3>
+<ol>
+<li><strong>Bloch-axis survival formula:</strong> Write a function <code>sg_tilt_prob(alpha_deg)</code> returning <code>np.cos(np.deg2rad(alpha_deg) / 2)**2</code> and verify it agrees with <code>stern_gerlach_sequential</code> at <code>0°</code> (<code>+Z</code>), <code>90°</code> (<code>+X</code>), and <code>180°</code> (<code>-Z</code>).</li>
+<li><strong>Y-basis vs X-basis interference:</strong> In Python, initialize <code>|+Y⟩ = [1, 1j]/sqrt(2)</code> and verify <code>P(+X) = 0.5</code> and <code>P(+Z) = 0.5</code>. Explain why <code>|+Y⟩</code> produces the exact same <code>Z</code> and <code>X</code> probabilities as <code>|+X⟩</code> or <code>|-X⟩</code> yet differs physically (detectable via an <code>SG-Y</code> magnet!).</li>
+</ol>
+<hr />
+<h2 id="6-go-deeper-optional">6. Go Deeper <em>(Optional)</em></h2>
+<ul>
+<li><em>(Optional)</em> <strong><a href="https://quantum.country/">Quantum Country</a></strong>: Projective measurement bases and state vectors.</li>
+<li><em>(Optional)</em> <strong><a href="https://learning.quantum.ibm.com">IBM Quantum Learning</a></strong>: Measuring qubits in the <code>X</code>, <code>Y</code>, and <code>Z</code> bases using Qiskit.</li>
+</ul>
+<hr />
+<h2 id="next-lesson">Next Lesson</h2>
+<p>Continue to <strong><a href="../2-5-uncertainty-and-tunnelling/">Lesson 2.5: Uncertainty Principle, Wave Packets &amp; Quantum Tunnelling</a></strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../2-3-polarization-and-interferometers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 2.3 Polarization &amp; Interferometers">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                2.3 Polarization & Interferometers
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../2-5-uncertainty-and-tunnelling/" class="md-footer__link md-footer__link--next" aria-label="Next: 2.5 Uncertainty &amp; Tunnelling">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2.5 Uncertainty & Tunnelling
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/widgets/math-core.js"></script>
+      
+        <script src="../../javascripts/widgets/complex-plane-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/phase-interference-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/matrix-playground.js"></script>
+      
+        <script src="../../javascripts/widgets/born-rule-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/physics-core.js"></script>
+      
+        <script src="../../javascripts/widgets/double-slit-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/polarizer-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/mach-zehnder-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/stern-gerlach-builder.js"></script>
+      
+        <script src="../../javascripts/widgets/uncertainty-tunnelling-lab.js"></script>
+      
+    
+  </body>
+</html>

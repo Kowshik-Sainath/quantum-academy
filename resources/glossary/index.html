@@ -1,0 +1,2681 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source, hands-on quantum computing course built for Python programmers.">
+      
+      
+      
+        <link rel="canonical" href="https://kowshik-sainath.github.io/quantum-academy/resources/glossary/">
+      
+      
+        <link rel="prev" href="../tools/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Glossary - Quantum Computing Academy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/widgets.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#glossary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum Computing Academy" class="md-header__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Computing Academy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Glossary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum Computing Academy" class="md-nav__button md-logo" aria-label="Quantum Computing Academy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum Computing Academy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Kowshik-Sainath/quantum-academy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Kowshik-Sainath/quantum-academy
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/how-to-use-this-course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Use This Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/module-0-orientation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0: Orientation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mathematics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/module-1-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-1-complex-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Complex Numbers & Phase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-2-linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Linear Algebra for Qubits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-3-probability-born-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Probability & the Born Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-4-supporting-math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Supporting Math
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/1-5-project-quantum-math-toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Project: QuantumMathToolkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantum Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quantum Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/module-2-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-1-classical-vs-quantum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Classical vs. Quantum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-2-double-slit-interference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Double-Slit Interference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-3-polarization-and-interferometers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Polarization & Interferometers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-4-stern-gerlach-and-measurement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Stern-Gerlach & Measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-5-uncertainty-and-tunnelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Uncertainty & Tunnelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/2-6-project-interference-simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Project: Interference Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/decoherence-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decoherence Preview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantum-foundations/module-2-recap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 Recap & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#amplitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amplitude (Probability Amplitude)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basis-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basis State
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decoherence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decoherence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entanglement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entanglement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hadamard-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hadamard Gate (H)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nisq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NISQ (Noisy Intermediate-Scale Quantum)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-advantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Advantage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-circuit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Circuit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-supremacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Supremacy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-utility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Utility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qubit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qubit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#superposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-1-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 1 Terms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module 1 Terms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#born-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Born Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjugate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conjugate (Complex Conjugate)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eigenvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigenvalue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expectation-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expectation Value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hermitian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hermitian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inner-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inner Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modulus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outer-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outer Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relative-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relative Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reversible-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reversible Gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tensor-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tensor Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unitary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unitary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#density-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Density Operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spectral-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectral Theorem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-2-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 2 Terms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module 2 Terms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beam-splitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beam Splitter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloch-sphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloch Sphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructive-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructive Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#destructive-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Destructive Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eigenstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigenstate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evanescent-wave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evanescent Wave
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fraunhofer-diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fraunhofer Diffraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fringe-spacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fringe Spacing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heisenberg-uncertainty-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heisenberg Uncertainty Principle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#josephson-junction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Josephson Junction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mach-zehnder-interferometer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mach-Zehnder Interferometer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maluss-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malus's Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#non-commuting-observables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-Commuting Observables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polarizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polarizer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantum-tunnelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Tunnelling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stern-gerlach-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stern-Gerlach Experiment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-packet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave Packet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#amplitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amplitude (Probability Amplitude)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basis-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basis State
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decoherence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decoherence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entanglement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entanglement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hadamard-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hadamard Gate (H)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nisq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NISQ (Noisy Intermediate-Scale Quantum)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-advantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Advantage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-circuit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Circuit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-supremacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Supremacy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantum-utility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Utility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qubit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qubit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#superposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-1-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 1 Terms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module 1 Terms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#born-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Born Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjugate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conjugate (Complex Conjugate)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eigenvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigenvalue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expectation-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expectation Value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hermitian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hermitian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inner-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inner Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modulus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outer-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outer Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relative-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relative Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reversible-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reversible Gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tensor-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tensor Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unitary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unitary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#density-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Density Operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spectral-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectral Theorem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-2-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 2 Terms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module 2 Terms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beam-splitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beam Splitter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloch-sphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloch Sphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructive-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructive Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#destructive-interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Destructive Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eigenstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigenstate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evanescent-wave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evanescent Wave
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fraunhofer-diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fraunhofer Diffraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fringe-spacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fringe Spacing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heisenberg-uncertainty-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heisenberg Uncertainty Principle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#josephson-junction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Josephson Junction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mach-zehnder-interferometer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mach-Zehnder Interferometer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maluss-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malus's Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#non-commuting-observables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-Commuting Observables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polarizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polarizer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantum-tunnelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantum Tunnelling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stern-gerlach-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stern-Gerlach Experiment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wave-packet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave Packet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="glossary">Glossary</h1>
+<p>Quick, beginner-friendly definitions for key terms introduced in <strong>Module 0</strong>, <strong>Module 1</strong>, and <strong>Module 2</strong>.</p>
+<hr />
+<h3 id="amplitude">Amplitude (Probability Amplitude)</h3>
+<p>A complex number (often written as <span class="arithmatex">\(\alpha\)</span> or <span class="arithmatex">\(\beta\)</span>) attached to a quantum basis state. Unlike ordinary probabilities, amplitudes can be positive, negative, or complex, allowing different computational paths to cancel out or reinforce each other. The probability of measuring a state equals the squared magnitude of its amplitude (for example, <span class="arithmatex">\(|\alpha|^2\)</span>).</p>
+<h3 id="basis-state">Basis State</h3>
+<p>One of the fundamental, cleanly distinguishable states of a quantum system that correspond to classical outcomes upon measurement. For a single qubit in the standard (computational) basis, the two basis states are <span class="arithmatex">\(|0\rangle\)</span> and <span class="arithmatex">\(|1\rangle\)</span>.</p>
+<h3 id="bit">Bit</h3>
+<p>The basic unit of classical information. A classical bit is always in one of two definite states: <code>0</code> or <code>1</code> (often physically represented by low or high voltage in a transistor).</p>
+<h3 id="decoherence">Decoherence</h3>
+<p>The process by which a fragile quantum state loses its delicate phase relationships (and thus its superposition and interference behavior) due to unintended interactions with its surrounding environment, such as stray heat, electromagnetic fields, or material defects.</p>
+<h3 id="entanglement">Entanglement</h3>
+<p>A uniquely quantum correlation between two or more qubits where the joint state cannot be described as independent individual states. Measuring entangled qubits produces statistical correlations that cannot be explained by any classical local model. <strong>Important:</strong> Entanglement cannot be used to send messages or transmit information faster than light.</p>
+<h3 id="hadamard-gate">Hadamard Gate (<code>H</code>)</h3>
+<p>A fundamental single-qubit quantum gate that maps the basis state <span class="arithmatex">\(|0\rangle\)</span> to an equal superposition <span class="arithmatex">\(\frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)\)</span> and <span class="arithmatex">\(|1\rangle\)</span> to <span class="arithmatex">\(\frac{1}{\sqrt{2}}(|0\rangle - |1\rangle)\)</span>. Applying <code>H</code> twice in a row returns the qubit to its original state (<span class="arithmatex">\(H^2 = I\)</span>) through interference.</p>
+<h3 id="interference">Interference</h3>
+<p>The combination of probability amplitudes from different computational paths. When amplitudes have the same phase (for example, both positive), they add together (<strong>constructive interference</strong>), making an outcome more likely. When they have opposite phases (for example, positive and negative), they cancel out (<strong>destructive interference</strong>), making an outcome less likely or impossible.</p>
+<h3 id="measurement">Measurement</h3>
+<p>The operation that reads out a qubit into a classical bit (<code>0</code> or <code>1</code>). For a qubit in superposition <span class="arithmatex">\(\alpha|0\rangle + \beta|1\rangle\)</span>, measurement yields <code>0</code> with probability <span class="arithmatex">\(|\alpha|^2\)</span> and <code>1</code> with probability <span class="arithmatex">\(|\beta|^2\)</span>, collapsing the qubit to the observed basis state.</p>
+<h3 id="nisq">NISQ (Noisy Intermediate-Scale Quantum)</h3>
+<p>A term coined by physicist John Preskill (2018) describing today's era of quantum processors: devices with roughly tens to a few hundred physical qubits that experience hardware noise and do <strong>not</strong> yet have full fault-tolerant quantum error correction.</p>
+<h3 id="quantum-advantage">Quantum Advantage</h3>
+<p>The milestone where a quantum computer solves a <strong>practically useful</strong> real-world problem measurably faster, cheaper, or more accurately than the best available classical algorithms and hardware.</p>
+<h3 id="quantum-circuit">Quantum Circuit</h3>
+<p>A sequence of quantum gates and measurements applied to one or more qubits over time, analogous to a sequence of logic gates in classical computing.</p>
+<h3 id="quantum-gate">Quantum Gate</h3>
+<p>A reversible operation that transforms the quantum state of one or more qubits (for example, rotating a qubit's state or creating superposition/entanglement). Mathematically, quantum gates are unitary transformations.</p>
+<h3 id="quantum-supremacy">Quantum Supremacy</h3>
+<p>A term coined by John Preskill (2012) for the milestone where a programmable quantum device performs <em>any</em> well-defined computational task—even a contrived benchmark with no direct commercial use—faster than the best known classical supercomputers.</p>
+<h3 id="quantum-utility">Quantum Utility</h3>
+<p>Using noisy quantum processors—typically alongside classical post-processing and error mitigation—to compute scientifically meaningful results or accurate expectation values at a scale that is difficult to verify with brute-force classical simulation.</p>
+<h3 id="qubit">Qubit</h3>
+<p>Short for <em>quantum bit</em>, the basic unit of quantum information. Unlike a classical bit that must be <code>0</code> or <code>1</code>, a qubit can exist in a superposition <span class="arithmatex">\(\alpha|0\rangle + \beta|1\rangle\)</span> of both basis states until measured.</p>
+<h3 id="shot">Shot</h3>
+<p>A single execution and measurement of a quantum circuit. Because quantum measurement produces probabilistic outcomes, circuits are typically run for many shots (for example, 1,000 shots) to estimate outcome probabilities.</p>
+<h3 id="superposition">Superposition</h3>
+<p>The quantum-mechanical property allowing a qubit (or multi-qubit register) to exist in a linear combination of multiple basis states simultaneously, such as <span class="arithmatex">\(\alpha|0\rangle + \beta|1\rangle\)</span>, with complex probability amplitudes <span class="arithmatex">\(\alpha\)</span> and <span class="arithmatex">\(\beta\)</span> satisfying <span class="arithmatex">\(|\alpha|^2 + |\beta|^2 = 1\)</span>.</p>
+<hr />
+<h2 id="module-1-terms">Module 1 Terms</h2>
+<h3 id="born-rule">Born Rule</h3>
+<p>The fundamental rule connecting quantum amplitudes to lab measurements: for a normalized state <span class="arithmatex">\(|\psi\rangle = \sum_i \alpha_i |i\rangle\)</span>, the probability of measuring basis state <span class="arithmatex">\(|i\rangle\)</span> is <span class="arithmatex">\(P(i) = |\alpha_i|^2\)</span>.</p>
+<h3 id="bra">Bra</h3>
+<p>Written as <span class="arithmatex">\(\langle\psi|\)</span>, a bra is the conjugate-transpose row vector corresponding to a ket <span class="arithmatex">\(|\psi\rangle\)</span>: if <span class="arithmatex">\(|\psi\rangle = \begin{bmatrix} \alpha \\ \beta \end{bmatrix}\)</span>, then <span class="arithmatex">\(\langle\psi| = \begin{bmatrix} \bar{\alpha} &amp; \bar{\beta} \end{bmatrix}\)</span>.</p>
+<h3 id="conjugate">Conjugate (Complex Conjugate)</h3>
+<p>Denoted <span class="arithmatex">\(\bar{z}\)</span> or <span class="arithmatex">\(z^*\)</span>, the complex conjugate of <span class="arithmatex">\(z = a + bi\)</span> flips the sign of the imaginary part to <span class="arithmatex">\(a - bi\)</span>. Geometrically, it reflects <span class="arithmatex">\(z\)</span> across the real axis so that <span class="arithmatex">\(z\bar{z} = |z|^2\)</span> is purely real.</p>
+<h3 id="eigenvalue">Eigenvalue</h3>
+<p>A scalar <span class="arithmatex">\(\lambda\)</span> associated with a nonzero eigenvector <span class="arithmatex">\(|v\rangle\)</span> such that <span class="arithmatex">\(A|v\rangle = \lambda|v\rangle\)</span>. Hermitian observables always have real eigenvalues (possible measurement results), while unitary gates always have eigenvalues with modulus <span class="arithmatex">\(|\lambda| = 1\)</span>.</p>
+<h3 id="expectation-value">Expectation Value</h3>
+<p>Written <span class="arithmatex">\(\langle O \rangle = \langle\psi|O|\psi\rangle\)</span>, the theoretical average outcome you obtain if you prepare <span class="arithmatex">\(|\psi\rangle\)</span> and measure observable <span class="arithmatex">\(O\)</span> over infinitely many shots.</p>
+<h3 id="global-phase">Global Phase</h3>
+<p>An overall factor <span class="arithmatex">\(e^{i\gamma}\)</span> multiplying an entire quantum state vector <span class="arithmatex">\(|\psi\rangle\)</span>. Because <span class="arithmatex">\(|e^{i\gamma}\alpha_i|^2 = |\alpha_i|^2\)</span>, global phase has no observable effect on any measurement.</p>
+<h3 id="hermitian">Hermitian</h3>
+<p>A square matrix <span class="arithmatex">\(H\)</span> equal to its own conjugate transpose (<span class="arithmatex">\(H = H^\dagger\)</span>). Hermitian matrices represent measurable physical observables and always have real eigenvalues.</p>
+<h3 id="inner-product">Inner Product</h3>
+<p>Written <span class="arithmatex">\(\langle\phi|\psi\rangle\)</span>, the dot product between a bra <span class="arithmatex">\(\langle\phi|\)</span> and a ket <span class="arithmatex">\(|\psi\rangle\)</span> equal to <span class="arithmatex">\(\sum_i \bar{\phi}_i \psi_i\)</span>. It measures overlap between two quantum states; when <span class="arithmatex">\(\langle\phi|\psi\rangle = 0\)</span>, the states are orthogonal.</p>
+<h3 id="ket">Ket</h3>
+<p>Written as <span class="arithmatex">\(|\psi\rangle\)</span>, a ket denotes a column vector representing a quantum state in Dirac notation (for example, <span class="arithmatex">\(|0\rangle = [1, 0]^T\)</span> and <span class="arithmatex">\(|1\rangle = [0, 1]^T\)</span>).</p>
+<h3 id="modulus">Modulus</h3>
+<p>Written <span class="arithmatex">\(|z|\)</span>, the length (magnitude) of a complex number <span class="arithmatex">\(z = a + bi\)</span>, equal to <span class="arithmatex">\(\sqrt{a^2 + b^2}\)</span>. The squared modulus <span class="arithmatex">\(|z|^2\)</span> gives the Born-rule probability.</p>
+<h3 id="normalization">Normalization</h3>
+<p>The requirement that the squared moduli of a quantum state's amplitudes sum to <code>1</code> (<span class="arithmatex">\(\sum_i |\alpha_i|^2 = 1\)</span>), ensuring total probability equals <code>100%</code>.</p>
+<h3 id="outer-product">Outer Product</h3>
+<p>Written <span class="arithmatex">\(|\psi\rangle\langle\phi|\)</span>, the matrix formed by multiplying a column vector (ket) on the left by a row vector (bra) on the right. For example, <span class="arithmatex">\(|0\rangle\langle 0| = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> is a projection matrix.</p>
+<h3 id="phase">Phase</h3>
+<p>The angle <span class="arithmatex">\(\theta\)</span> of a complex number <span class="arithmatex">\(z = r e^{i\theta}\)</span> in the complex plane. While global phase is unobservable, <strong>relative phase</strong> between amplitudes drives constructive and destructive quantum interference.</p>
+<h3 id="relative-phase">Relative Phase</h3>
+<p>The phase difference between distinct basis-state amplitudes within the same superposition (such as the minus sign in <span class="arithmatex">\(|-\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle)\)</span>), which determines how paths interfere when subsequent gates act.</p>
+<h3 id="reversible-gate">Reversible Gate</h3>
+<p>A logic or quantum operation whose input can always be uniquely recovered from its output (a one-to-one mapping). Every unitary quantum gate (such as <code>X</code>, <code>H</code>, or <code>CNOT</code>) is reversible with inverse <span class="arithmatex">\(U^\dagger\)</span>.</p>
+<h3 id="tensor-product">Tensor Product</h3>
+<p>Denoted <span class="arithmatex">\(\otimes\)</span>, the operation that combines smaller quantum state spaces or operators into a larger composite system (for example, <span class="arithmatex">\(|0\rangle \otimes |1\rangle = |01\rangle\)</span>), causing state-vector dimension to grow as <span class="arithmatex">\(2^n\)</span> for <span class="arithmatex">\(n\)</span> qubits.</p>
+<h3 id="unitary">Unitary</h3>
+<p>A square matrix <span class="arithmatex">\(U\)</span> whose inverse equals its conjugate transpose (<span class="arithmatex">\(U^\dagger U = U U^\dagger = I\)</span>). Unitary transformations preserve vector lengths and total probability, making them the valid quantum gates on closed qubit systems.</p>
+<h3 id="density-operator">Density Operator</h3>
+<p>A positive semidefinite Hermitian matrix <span class="arithmatex">\(\rho\)</span> with unit trace (<span class="arithmatex">\(\operatorname{Tr}(\rho) = 1\)</span>) that represents any general quantum state, including both pure states (<span class="arithmatex">\(\rho = |\psi\rangle\langle\psi|\)</span>) and noisy statistical mixtures.</p>
+<h3 id="projector">Projector</h3>
+<p>A Hermitian operator <span class="arithmatex">\(\Pi\)</span> satisfying <span class="arithmatex">\(\Pi^2 = \Pi\)</span>, whose eigenvalues are strictly <code>0</code> or <code>1</code>. A rank-1 projector <span class="arithmatex">\(|\psi\rangle\langle\psi|\)</span> projects any state onto the direction of <span class="arithmatex">\(|\psi\rangle\)</span>.</p>
+<h3 id="spectral-theorem">Spectral Theorem</h3>
+<p>The theorem stating that any normal matrix (including all Hermitian observables and unitary gates) can be written as a sum of orthogonal projectors weighted by its eigenvalues: <span class="arithmatex">\(A = \sum_k \lambda_k |v_k\rangle\langle v_k|\)</span>.</p>
+<h3 id="trace">Trace</h3>
+<p>Written <span class="arithmatex">\(\operatorname{Tr}(A)\)</span>, the sum of the diagonal entries of a square matrix <span class="arithmatex">\(A\)</span>. It obeys the cyclic identity <span class="arithmatex">\(\operatorname{Tr}(ABC) = \operatorname{Tr}(CAB)\)</span> and gives expectation values via <span class="arithmatex">\(\langle\psi|A|\psi\rangle = \operatorname{Tr}(A|\psi\rangle\langle\psi|)\)</span>.</p>
+<hr />
+<h2 id="module-2-terms">Module 2 Terms</h2>
+<h3 id="beam-splitter">Beam Splitter</h3>
+<p>A partially silvered mirror that splits an incoming photon amplitude equally across two output paths, acting physically like a Hadamard gate <span class="arithmatex">\(H\)</span> on path states.</p>
+<h3 id="bloch-sphere">Bloch Sphere</h3>
+<p>A 3-D unit sphere representing all pure single-qubit states. Orthogonal spin states (<code>|+Z⟩</code> and <code>|-Z⟩</code>) sit <code>180°</code> apart on opposite poles (<code>|0⟩</code> and <code>|1⟩</code>), so a physical tilt <span class="arithmatex">\(\alpha\)</span> corresponds to Hilbert-space angle <span class="arithmatex">\(\alpha/2\)</span>.</p>
+<h3 id="constructive-interference">Constructive Interference</h3>
+<p>Wave or amplitude addition where two or more paths arrive in phase (aligned complex arrows), increasing total amplitude and boosting detection probability beyond the classical sum.</p>
+<h3 id="destructive-interference">Destructive Interference</h3>
+<p>Wave or amplitude addition where paths arrive out of phase (opposing complex arrows), reducing or completely cancelling detection probability even when multiple paths remain open.</p>
+<h3 id="eigenstate">Eigenstate</h3>
+<p>A special quantum state <span class="arithmatex">\(|u_i\rangle\)</span> of an observable for which measuring that observable always produces the definite eigenvalue outcome with <code>100%</code> certainty and zero spread.</p>
+<h3 id="evanescent-wave">Evanescent Wave</h3>
+<p>An exponentially decaying quantum wave <span class="arithmatex">\(e^{-\kappa x}\)</span> inside a classically forbidden potential barrier (<span class="arithmatex">\(E &lt; V_0\)</span>) that allows particles to tunnel across thin barriers.</p>
+<h3 id="fraunhofer-diffraction">Fraunhofer Diffraction</h3>
+<p>Far-field wave diffraction (<code>L ≫ d, a</code>) where finite slit width <code>a</code> imposes a single-slit <span class="arithmatex">\(\operatorname{sinc}^2(ax / (\lambda L))\)</span> envelope over double-slit interference fringes.</p>
+<h3 id="fringe-spacing">Fringe Spacing</h3>
+<p>The distance <span class="arithmatex">\(\Delta x \approx \lambda L / d\)</span> between consecutive bright interference maxima on a distant screen of distance <span class="arithmatex">\(L\)</span> behind slits separated by <span class="arithmatex">\(d\)</span> illuminated at wavelength <span class="arithmatex">\(\lambda\)</span>.</p>
+<h3 id="heisenberg-uncertainty-principle">Heisenberg Uncertainty Principle</h3>
+<p>The fundamental Fourier wave inequality <span class="arithmatex">\(\Delta x\,\Delta p \ge \hbar / 2\)</span>: squeezing a particle's position wave packet narrower necessarily spreads its momentum spectrum wider, regardless of measurement hardware.</p>
+<h3 id="josephson-junction">Josephson Junction</h3>
+<p>A superconducting circuit element formed by two superconductors separated by a roughly <code>1–2 nm</code> insulating oxide barrier (<code>Al–AlOx–Al</code>), through which Cooper pairs tunnel coherently to create addressable qubit states.</p>
+<h3 id="mach-zehnder-interferometer">Mach-Zehnder Interferometer</h3>
+<p>A tabletop two-path optical interferometer using two 50/50 beam splitters and a phase shifter <span class="arithmatex">\(\varphi\)</span>, directly implementing the single-qubit circuit <code>H · P(φ) · H</code>.</p>
+<h3 id="maluss-law">Malus's Law</h3>
+<p>The rule <span class="arithmatex">\(I = I_0 \cos^2\theta\)</span> giving the fraction of linearly polarized light transmitted through a polarizer rotated by physical angle <span class="arithmatex">\(\theta\)</span> relative to the incoming polarization.</p>
+<h3 id="non-commuting-observables">Non-Commuting Observables</h3>
+<p>A pair of physical measurements (such as spin along <code>Z</code> and spin along <code>X</code>) that share no common eigenstates, so measuring one resets prior certainty about the other.</p>
+<h3 id="polarizer">Polarizer</h3>
+<p>An optical filter that projects photon polarization onto a chosen axis angle <span class="arithmatex">\(\theta\)</span>, passing amplitude <span class="arithmatex">\(\cos(\Delta\theta)\)</span> and re-preparing surviving photons along <span class="arithmatex">\(\theta\)</span>.</p>
+<h3 id="quantum-tunnelling">Quantum Tunnelling</h3>
+<p>The phenomenon in which a quantum wave passes through a potential barrier higher than its classical kinetic energy (<code>E &lt; V₀</code>) with probability decaying exponentially with barrier width.</p>
+<h3 id="stern-gerlach-experiment">Stern-Gerlach Experiment</h3>
+<p>The landmark 1922 magnetic-deflection experiment proving that silver-atom spin angular momentum along any chosen axis takes only two discrete values (<code>+Z</code> and <code>-Z</code>).</p>
+<h3 id="visibility">Visibility</h3>
+<p>Fringe contrast <span class="arithmatex">\(V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} \in [0, 1]\)</span> quantifying quantum interference strength; <code>V = 1</code> represents full coherence and <code>V = 0</code> represents complete which-path distinguishability.</p>
+<h3 id="wave-packet">Wave Packet</h3>
+<p>A spatially localized quantum state constructed by superposing a continuous band of wavelengths/momenta (<code>Δk</code>) that reinforce inside a packet width <code>Δx</code> and cancel outside it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../tools/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Interactive Tools">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Interactive Tools
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/widgets/math-core.js"></script>
+      
+        <script src="../../javascripts/widgets/complex-plane-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/phase-interference-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/matrix-playground.js"></script>
+      
+        <script src="../../javascripts/widgets/born-rule-widget.js"></script>
+      
+        <script src="../../javascripts/widgets/physics-core.js"></script>
+      
+        <script src="../../javascripts/widgets/double-slit-explorer.js"></script>
+      
+        <script src="../../javascripts/widgets/polarizer-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/mach-zehnder-lab.js"></script>
+      
+        <script src="../../javascripts/widgets/stern-gerlach-builder.js"></script>
+      
+        <script src="../../javascripts/widgets/uncertainty-tunnelling-lab.js"></script>
+      
+    
+  </body>
+</html>
