@@ -3,10 +3,20 @@ site/
 
 # Python virtual environments & caches
 .venv/
+.venv-anim/
+.venv*/
 venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
+
+# Manim intermediate render caches
+media/
+partial_movie_files/
+*.aux
+*.dvi
+*.log
+*.tex
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
