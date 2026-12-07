@@ -10,15 +10,15 @@ ArrayInput = Union[ArrayLike, Sequence[complex]]
 
 
 class QuantumMathToolkit:
-    """Beginner-friendly quantum math operations built on NumPy.
+    """Beginner-friendly quantum math engine built on NumPy.
 
-    Every method accepts either 1-D arrays (shape ``(n,)``) or column vectors
-    (shape ``(n, 1)``) for state vectors and validates array shapes explicitly.
+    Every vector method accepts either 1-D arrays (shape ``(n,)``) or column
+    vectors (shape ``(n, 1)``) and validates dimensions explicitly.
     """
 
     @staticmethod
     def _to_vector(state: ArrayInput, name: str = "state") -> np.ndarray:
-        """Convert a 1-D or column-vector input into a 1-D complex128 array."""
+        """Convert a 1-D or (n, 1) column-vector input into a 1-D complex128 array."""
         arr = np.asarray(state, dtype=np.complex128)
         if arr.ndim == 2 and arr.shape[1] == 1:
             arr = arr.reshape(-1)
@@ -69,7 +69,7 @@ class QuantumMathToolkit:
 
     @staticmethod
     def outer_product(ket_state: ArrayInput, bra_state: ArrayInput) -> np.ndarray:
-        """Compute the outer product ``|ket_state><bra_state|``."""
+        """Compute the Dirac outer product ``|ket_state><bra_state|``."""
         psi = QuantumMathToolkit._to_vector(ket_state, name="ket_state")
         phi = QuantumMathToolkit._to_vector(bra_state, name="bra_state")
         return np.outer(psi, np.conj(phi))
@@ -106,6 +106,48 @@ class QuantumMathToolkit:
         return np.real(vec * np.conj(vec)).astype(np.float64)
 
     @staticmethod
+    def measurement_probabilities(state: ArrayInput) -> dict[str, float]:
+        """Return a mapping ``{bitstring: probability}`` for an n-qubit state."""
+        vec = QuantumMathToolkit.normalize_state(state)
+        n_qubits = int(np.log2(len(vec)))
+        if 2**n_qubits != len(vec):
+            raise ValueError(f"State length must be a power of 2; got {len(vec)}.")
+        probs = QuantumMathToolkit.born_probabilities(vec, require_normalized=False)
+        return {format(idx, f"0{n_qubits}b"): float(p) for idx, p in enumerate(probs)}
+
+    @staticmethod
+    def sample_measurements(
+        state: ArrayInput, shots: int = 1000, seed: int | None = None
+    ) -> dict[str, int]:
+        """Simulate finite-shot measurements drawn from the Born distribution."""
+        if shots <= 0:
+            raise ValueError("shots must be a positive integer.")
+        prob_dict = QuantumMathToolkit.measurement_probabilities(state)
+        bitstrings = list(prob_dict.keys())
+        probs = np.array(list(prob_dict.values()), dtype=np.float64)
+        probs = probs / np.sum(probs)
+        rng = np.random.default_rng(seed)
+        draws = rng.choice(bitstrings, size=shots, p=probs)
+        unique, counts = np.unique(draws, return_counts=True)
+        result = {b: 0 for b in bitstrings}
+        for b, cnt in zip(unique, counts):
+            result[str(b)] = int(cnt)
+        return result
+
+    @staticmethod
+    def marginal_probabilities(state: ArrayInput, target_qubit: int) -> dict[str, float]:
+        """Return marginal ``{'0': p0, '1': p1}`` for ``target_qubit`` (0 = leftmost bit)."""
+        prob_dict = QuantumMathToolkit.measurement_probabilities(state)
+        n_qubits = len(next(iter(prob_dict)))
+        if not 0 <= target_qubit < n_qubits:
+            raise ValueError(
+                f"target_qubit must be in [0, {n_qubits - 1}]; got {target_qubit}."
+            )
+        p0 = sum(p for bstr, p in prob_dict.items() if bstr[target_qubit] == "0")
+        p1 = sum(p for bstr, p in prob_dict.items() if bstr[target_qubit] == "1")
+        return {"0": float(p0), "1": float(p1)}
+
+    @staticmethod
     def is_unitary(matrix: ArrayInput, atol: float = 1e-9) -> bool:
         """Return True if ``U^dagger @ U == I`` and ``U @ U^dagger == I`` within ``atol``."""
         mat = QuantumMathToolkit._to_square_matrix(matrix)
@@ -132,7 +174,7 @@ class QuantumMathToolkit:
     ) -> Union[float, complex]:
         """Compute ``<state | observable | state>``.
 
-        Returns a real ``float`` when ``observable`` is Hermitian, otherwise a ``complex``.
+        Returns a real ``float`` when ``observable`` is Hermitian, otherwise ``complex``.
         """
         vec = QuantumMathToolkit._to_vector(state)
         mat = QuantumMathToolkit._to_square_matrix(observable, name="observable")

@@ -1,11 +1,11 @@
-"""Unit tests for QuantumMathToolkit and Qiskit Statevector cross-checks."""
+"""Unit tests for QuantumMathToolkit and Qiskit Statevector/Operator cross-checks."""
 
 import sys
 from pathlib import Path
 import numpy as np
 import pytest
 from qiskit import QuantumCircuit
-from qiskit.quantum_info import Statevector
+from qiskit.quantum_info import Operator, Statevector
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
@@ -19,6 +19,7 @@ KET_1 = np.array([0.0, 1.0], dtype=np.complex128)
 KET_PLUS = np.array([1.0, 1.0], dtype=np.complex128) / np.sqrt(2.0)
 
 H_GATE = np.array([[1.0, 1.0], [1.0, -1.0]], dtype=np.complex128) / np.sqrt(2.0)
+S_GATE = np.array([[1.0, 0.0], [0.0, 1.0j]], dtype=np.complex128)
 X_GATE = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.complex128)
 Z_GATE = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
 
@@ -43,20 +44,15 @@ def test_normalization_and_column_vector_handling():
 
 
 def test_inner_and_outer_products():
-    # <0|1> == 0, <+|0> == 1/sqrt(2)
     assert np.isclose(QuantumMathToolkit.inner_product(KET_0, KET_1), 0.0)
     assert np.isclose(QuantumMathToolkit.inner_product(KET_PLUS, KET_0), 1.0 / np.sqrt(2.0))
-
-    # Conjugate linearity in the first argument: <i|0| | 1|1> == -i * 0 = 0, <i|0| | |0>> == -i
     assert np.isclose(QuantumMathToolkit.inner_product([1j, 0.0], KET_0), -1j)
 
-    # Outer product |+><+| is a projector (P^2 == P) and Hermitian
     proj_plus = QuantumMathToolkit.outer_product(KET_PLUS, KET_PLUS)
     assert proj_plus.shape == (2, 2)
     assert np.allclose(proj_plus @ proj_plus, proj_plus)
     assert QuantumMathToolkit.is_hermitian(proj_plus)
 
-    # Accepts column vectors cleanly
     col_0 = KET_0.reshape(2, 1)
     assert np.isclose(QuantumMathToolkit.inner_product(col_0, KET_0), 1.0)
 
@@ -65,55 +61,69 @@ def test_unitarity_and_hermiticity():
     assert QuantumMathToolkit.is_unitary(H_GATE)
     assert QuantumMathToolkit.is_unitary(X_GATE)
     assert QuantumMathToolkit.is_unitary(Z_GATE)
+    assert QuantumMathToolkit.is_unitary(S_GATE)
 
     non_unitary = np.array([[1.0, 1.0], [1.0, 1.0]], dtype=np.complex128)
     assert not QuantumMathToolkit.is_unitary(non_unitary)
 
     assert QuantumMathToolkit.is_hermitian(Z_GATE)
     assert QuantumMathToolkit.is_hermitian(H_GATE)
-    s_gate = np.array([[1.0, 0.0], [0.0, 1.0j]], dtype=np.complex128)
-    assert QuantumMathToolkit.is_unitary(s_gate)
-    assert not QuantumMathToolkit.is_hermitian(s_gate)
+    assert not QuantumMathToolkit.is_hermitian(S_GATE)
 
 
 def test_tensor_product_ordering_and_entanglement_rank():
-    # |0> tensor |1> = |01> = index 1
     ket_01 = QuantumMathToolkit.tensor_product(KET_0, KET_1)
     assert ket_01.shape == (4,)
     assert np.allclose(ket_01, [0.0, 1.0, 0.0, 0.0])
     assert QuantumMathToolkit.is_product_state_two_qubit(ket_01)
 
-    # Bell state (|00> + |11>) / sqrt(2) has rank-2 coefficient matrix => entangled
     bell = np.array([1.0, 0.0, 0.0, 1.0], dtype=np.complex128) / np.sqrt(2.0)
     coeff = QuantumMathToolkit.two_qubit_coefficient_matrix(bell)
     assert np.linalg.matrix_rank(coeff) == 2
     assert not QuantumMathToolkit.is_product_state_two_qubit(bell)
 
 
-def test_born_probabilities_and_expectation_value():
+def test_born_probabilities_sampling_marginals_and_expectation():
     probs = QuantumMathToolkit.born_probabilities(KET_PLUS)
     assert np.allclose(probs, [0.5, 0.5])
-    assert np.isclose(np.sum(probs), 1.0)
 
-    # <+|Z|+> == 0.0, <0|Z|0> == 1.0, <1|Z|1> == -1.0, <+|X|+> == 1.0
+    prob_dict = QuantumMathToolkit.measurement_probabilities(
+        QuantumMathToolkit.tensor_product(KET_0, KET_PLUS)
+    )
+    assert np.isclose(prob_dict["00"], 0.5)
+    assert np.isclose(prob_dict["01"], 0.5)
+    assert np.isclose(prob_dict["10"], 0.0)
+
+    marg0 = QuantumMathToolkit.marginal_probabilities(
+        QuantumMathToolkit.tensor_product(KET_0, KET_PLUS), target_qubit=0
+    )
+    marg1 = QuantumMathToolkit.marginal_probabilities(
+        QuantumMathToolkit.tensor_product(KET_0, KET_PLUS), target_qubit=1
+    )
+    assert np.isclose(marg0["0"], 1.0) and np.isclose(marg0["1"], 0.0)
+    assert np.isclose(marg1["0"], 0.5) and np.isclose(marg1["1"], 0.5)
+
+    counts = QuantumMathToolkit.sample_measurements(KET_PLUS, shots=1000, seed=42)
+    assert sum(counts.values()) == 1000
+    assert abs(counts["0"] / 1000 - 0.5) < 0.1
+
     assert np.isclose(QuantumMathToolkit.expectation_value(KET_PLUS, Z_GATE), 0.0)
     assert np.isclose(QuantumMathToolkit.expectation_value(KET_0, Z_GATE), 1.0)
     assert np.isclose(QuantumMathToolkit.expectation_value(KET_1, Z_GATE), -1.0)
     assert np.isclose(QuantumMathToolkit.expectation_value(KET_PLUS, X_GATE), 1.0)
 
 
-def test_qiskit_statevector_cross_check():
-    # Statevector.from_label("0+") reads left-to-right just like kron(|0>, |+>)
-    toolkit_0_plus = QuantumMathToolkit.tensor_product(KET_0, KET_PLUS)
-    qiskit_0_plus = Statevector.from_label("0+").data
-    assert np.allclose(toolkit_0_plus, qiskit_0_plus)
+def test_qiskit_statevector_and_operator_cross_check():
+    init_state = QuantumMathToolkit.tensor_product(KET_0, KET_PLUS)
+    gate_op = QuantumMathToolkit.tensor_product(S_GATE, Z_GATE)
+    final_state = gate_op @ init_state
 
-    # Statevector.from_label("01") -> index 1, matching kron(|0>, |1>)
+    qk_state = Statevector.from_label("0+").evolve(Operator(gate_op))
+    assert np.allclose(final_state, qk_state.data)
+
     toolkit_01 = QuantumMathToolkit.tensor_product(KET_0, KET_1)
-    qiskit_01 = Statevector.from_label("01").data
-    assert np.allclose(toolkit_01, qiskit_01)
+    assert np.allclose(toolkit_01, Statevector.from_label("01").data)
 
-    # Bell state from Qiskit circuit vs toolkit Bell vector
     qc = QuantumCircuit(2)
     qc.h(0)
     qc.cx(0, 1)
