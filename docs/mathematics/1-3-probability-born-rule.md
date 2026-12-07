@@ -1,88 +1,148 @@
-# Lesson 1.3: Probability & the Born Rule
+# Lesson 1.3: Probability, Statistics & The Born Rule
 
 <div class="lesson-meta" markdown>
 
 - **Level:** Beginner
 - **Prerequisites:** [Lesson 1.1: Complex Numbers](1-1-complex-numbers.md), [Lesson 1.2: Linear Algebra](1-2-linear-algebra.md)
-- **Estimated time:** 40–50 minutes
+- **Estimated time:** 45–55 minutes
 - **Learning objectives:**
-    1. Apply the [Born rule](../resources/glossary.md#born-rule) \(P(i) = |\alpha_i|^2\) to convert complex amplitudes into outcome probabilities.
-    2. Enforce [normalization](../resources/glossary.md#normalization) on raw state vectors and verify \(\sum |\alpha_i|^2 = 1\).
-    3. Distinguish **global phase** (unobservable) from **relative phase** (controls interference).
-    4. Explain why repeated measurement shots converge toward Born probabilities via the Law of Large Numbers.
-    5. Compute the expectation value \(\langle\psi|O|\psi\rangle\) of an observable both via matrix multiplication and weighted eigenvalues.
+    1. Apply the [Born rule](../resources/glossary.md#born-rule) for both computational-basis states (\(P(x) = |\langle x|\psi\rangle|^2\)) and projective measurements (\(\text{Tr}(\Pi_a |\psi\rangle\langle\psi|)\)).
+    2. Compute expected value \(\mathbb{E}[M] = \langle\psi|M|\psi\rangle\), variance, and standard deviation for quantum observables.
+    3. Quantify finite-shot sampling noise using the \(1/\sqrt{N}\) scaling law (Central Limit Theorem / Hoeffding bound).
+    4. Compute marginal probabilities and renormalized conditional post-measurement states for partial measurements on multi-qubit registers.
+    5. Simulate shot convergence interactively in-browser and in Qiskit.
 
 </div>
 
 ---
 
-## 1. From Amplitudes to Born Probabilities
+## 1. The Born Rule: From Amplitudes to Probabilities
 
-<div class="qca-video-card">
-  <video controls preload="none" poster="../../assets/animations/1_3_born_rule_bars.png" aria-label="Animation converting complex amplitude arrows alpha = 0.8 and beta = 0.6i into 64% and 36% probability bars">
-    <source src="../../assets/animations/1_3_born_rule_bars.mp4" type="video/mp4">
-    Your browser does not support HTML5 video.
-  </video>
-  <p class="qca-video-caption"><strong>Animation 13:</strong> Squaring the length of each complex amplitude turns arrows into Born probabilities summing to \(1.00\).</p>
+<figure class="qca-figure" markdown="1">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.13 — Squaring Amplitude Lengths Into Born Probabilities</span>
+<span class="qca-figure-tag">Visual Intuition</span>
 </div>
+<video controls preload="none" poster="../../assets/animations/1_3_born_rule_bars.png" aria-label="Animation turning complex amplitudes 0.8 and 0.6i into geometric squares of areas 0.64 and 0.36 that sum to 100%">
+<source src="../../assets/animations/1_3_born_rule_bars.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption" markdown="1">
 
-**Summary / Transcript:** Starting with \(\alpha = 0.8\) (length \(0.8\)) and \(\beta = 0.6i\) (length \(0.6\)), squaring each arrow's length produces \(P(0) = 0.64\) (\(64\%\)) and \(P(1) = 0.36\) (\(36\%\)), which add cleanly to \(1.00\).
+Measurement squares each amplitude's length—area \(|\alpha|^2 = 0.64\) plus area \(|\beta|^2 = 0.36\) fills \(100\%\) total probability.
 
-??? info "Show the Manim source (`BornRuleBars`)"
-    View [`animations/lesson_1_3_probability.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_3_probability.py).
+</figcaption>
+</figure>
 
-**Plain English:** Before measurement, amplitudes can point in any direction on the complex plane. When a detector measures a qubit in the computational basis, it ignores the arrow's overall direction and reads only the **squared length** of each amplitude.
+??? note "Transcript & Manim source (`BornRuleBars`)"
+    - **Walkthrough:** Starting from \(\alpha = 0.8\) and \(\beta = 0.6i\), literal geometric squares drawn on each arrow's length have areas `0.64` and `0.36`, transforming into probability bars `64%` and `36%` summing to `1.00`.
+    - **Source:** [`animations/lesson_1_3_probability.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_3_probability.py)
 
-**Math:** For a normalized state \(|\psi\rangle = \sum_i \alpha_i |i\rangle\):
+When an \(n\)-qubit register is measured in the computational basis, it outputs a classical bitstring \(x \in \{0, 1\}^n\) drawn from a discrete probability distribution satisfying \(p(x) \ge 0\) and \(\sum_x p(x) = 1\).
+
+For any normalized state \(|\psi\rangle = \sum_{x \in \{0,1\}^n} c_x |x\rangle\), the **Born Rule** defines outcome probabilities:
 
 \[
-P(i) = |\langle i|\psi\rangle|^2 = |\alpha_i|^2 = \alpha_i \bar{\alpha}_i, \qquad \sum_i |\alpha_i|^2 = 1
+P(x) = |\langle x|\psi\rangle|^2 = |c_x|^2
 \]
 
-Notice why **global phase** \(e^{i\gamma}|\psi\rangle\) never affects measurement probabilities: \(|e^{i\gamma}\alpha_i|^2 = |e^{i\gamma}|^2 |\alpha_i|^2 = |\alpha_i|^2\).
+More generally, for a **projective measurement** specified by orthogonal projectors \(\{\Pi_a\}\) obeying \(\sum_a \Pi_a = I\), the probability of outcome \(a\) is:
+
+\[
+P(a) = \langle\psi|\Pi_a|\psi\rangle = \operatorname{Tr}(\Pi_a |\psi\rangle\langle\psi|)
+\]
 
 ---
 
-## 2. Shot Convergence and the Law of Large Numbers
+## 2. Expectation Value, Variance, and \(1/\sqrt{N}\) Shot Noise
 
-<div class="qca-video-card">
-  <video controls preload="none" poster="../../assets/animations/1_3_many_shots_converge.png" aria-label="Animation showing repeated measurement shots converging to theoretical 75% and 25% Born probabilities">
-    <source src="../../assets/animations/1_3_many_shots_converge.mp4" type="video/mp4">
-    Your browser does not support HTML5 video.
-  </video>
-  <p class="qca-video-caption"><strong>Animation 14:</strong> As shot count climbs from 10 to 2,000, sampling noise shrinks and the histogram settles onto Born theory.</p>
+<figure class="qca-figure" markdown="1">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.14 — Repeated Shots Converging Along the \(1/\sqrt{N}\) Curve</span>
+<span class="qca-figure-tag">Visual Intuition</span>
 </div>
+<video controls preload="none" poster="../../assets/animations/1_3_many_shots_converge.png" aria-label="Two-panel animation showing measurement histograms at 20, 100, 1000, and 10000 shots converging onto 20%/80% alongside the 1/sqrt(N) error curve">
+<source src="../../assets/animations/1_3_many_shots_converge.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption" markdown="1">
 
-**Summary / Transcript:** With 10 shots, random sampling fluctuations pull observed counts away from the dashed theoretical targets (`75%` vs. `25%`). Increasing to `50`, `250`, and `2,000` shots locks the measured bars closely onto theory.
+As shots grow from `20` to `10,000`, observed frequencies settle onto Born theory and statistical error decays as \(1/\sqrt{N}\).
 
-??? info "Show the Manim source (`ManyShotsConverge`)"
-    View [`animations/lesson_1_3_probability.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_3_probability.py).
+</figcaption>
+</figure>
+
+??? note "Transcript & Manim source (`ManyShotsConverge`)"
+    - **Walkthrough:** On the left, simulated counts for \(P(0)=20\%, P(1)=80\%\) settle toward the dashed Born-rule targets as shots increase (`20 → 100 → 1,000 → 10,000`). On the right, sampling error drops along the \(1/\sqrt{N}\) scaling curve (`4×` shots cuts error in half).
+    - **Source:** [`animations/lesson_1_3_probability.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_3_probability.py)
+
+For a Hermitian observable \(M\) with real eigenvalues \(m_x\) (such as Pauli-\(Z\), which maps \(|0\rangle \mapsto +1\) and \(|1\rangle \mapsto -1\)):
+
+- **Expected Value (Mean):**
+
+\[
+\mathbb{E}[M] = \langle\psi|M|\psi\rangle = \sum_x m_x P(x)
+\]
+
+- **Variance & Standard Deviation:**
+
+\[
+\operatorname{Var}(M) = \mathbb{E}[M^2] - (\mathbb{E}[M])^2, \qquad \sigma = \sqrt{\operatorname{Var}(M)}
+\]
+
+- **Finite-Shot Sampling Error:** Real quantum hardware cannot inspect \(\alpha\) or \(\beta\) directly; it estimates probabilities by repeating the circuit for \(N\) **shots**. By the Central Limit Theorem and Hoeffding's inequality, statistical error shrinks at rate:
+
+\[
+\epsilon \propto \frac{1}{\sqrt{N}}
+\]
+
+To cut shot noise in **half**, you must run **\(4\times\) as many shots**.
 
 ### Interactive Widget: Born Rule & Shot Simulator
 
-Adjust \(|\alpha|\) (normalization automatically updates \(|\beta|\)) and phases \(\varphi_\alpha, \varphi_\beta\), then click **Run N shots** to watch finite-shot fluctuations vs. theory.
-
 <div data-qca-widget="born-rule"></div>
 <noscript>
-  <p><em>Interactive Born Rule & Shot Simulator requires JavaScript. Enable JavaScript to run simulated shots in-browser.</em></p>
+  <p><em>Interactive Born Rule & Shot Simulator requires JavaScript. Enable JavaScript to simulate shots live.</em></p>
 </noscript>
-
-!!! tip "Key idea: Expectation Values"
-    When measuring a Hermitian observable \(O\) (such as Pauli \(Z\) with outcomes \(+1\) for \(|0\rangle\) and \(-1\) for \(|1\rangle\)), the average outcome over infinitely many shots is the **expectation value**:
-    \[
-    \langle O \rangle = \langle\psi|O|\psi\rangle = \sum_i \lambda_i P(\lambda_i)
-    \]
-
-!!! warning "Common misconception"
-    **Myth:** *"Running 1,000 shots gives exact probabilities with zero error."*  
-    **Reality:** Finite-shot sampling error scales roughly as \(1/\sqrt{N}\). Even at 1,000 shots, you should typically expect statistical fluctuations of a few percent around the true Born probabilities.
-
-!!! example "Try it"
-    In the Born Rule widget above, set \(|\alpha| = 0.71\) (`50%`/`50%`), keep \(|\alpha|\) fixed, and slide \(\varphi_\beta\) from `0°` to `180°`. Notice that computational-basis probabilities `P(0)` and `P(1)` do **not** change—phase only affects outcomes after further gates interfere the amplitudes!
 
 ---
 
-## 3. Hands-On Lab: Born Rule & Shots in Qiskit
+## 3. Conditional Probability & Partial Measurements
+
+In a 2-qubit state \(|\psi\rangle = c_{00}|00\rangle + c_{01}|01\rangle + c_{10}|10\rangle + c_{11}|11\rangle\), suppose we measure **only the first qubit**:
+
+- The marginal probability of observing `0` on the first qubit is \(P(q_{\text{left}} = 0) = |c_{00}|^2 + |c_{01}|^2\).
+- Conditioned on observing `0`, the unmeasured second qubit collapses to the renormalized state:
+
+\[
+|\psi_{\text{right} \mid \text{left}=0}\rangle = \frac{c_{00}|0\rangle + c_{01}|1\rangle}{\sqrt{|c_{00}|^2 + |c_{01}|^2}}
+\]
+
+!!! warning "Common misconception"
+    **Myth:** *"Running 1,000 shots eliminates randomness and gives exact amplitudes."*  
+    **Reality:** Even 1,000 shots typically carry ~1–3% sampling noise, and computational-basis measurements never reveal global phase or relative phase directly without rotating into another basis first.
+
+---
+
+## 4. Code & Hands-On Lab
+
+```python
+import numpy as np
+
+# State |psi> = sqrt(0.2)|0> + sqrt(0.8)*e^(i*pi/4)|1>
+psi = np.array([[np.sqrt(0.2)], [np.sqrt(0.8) * np.exp(1j * np.pi / 4)]])
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+
+exact_exp_Z = float(np.real((psi.conj().T @ Z @ psi)[0, 0]))
+print(f"Exact <Z> = {exact_exp_Z:.4f}")
+
+probs = np.abs(psi.flatten()) ** 2
+rng = np.random.default_rng(42)
+for shots in [100, 1_000, 100_000]:
+    outcomes = rng.choice([+1, -1], size=shots, p=probs)
+    est = float(np.mean(outcomes))
+    print(f"Shots={shots:6d} | Est <Z>={est:+.4f} | Error={abs(est - exact_exp_Z):.4f}")
+```
 
 <div class="colab-link">
   <a href="https://colab.research.google.com/github/Kowshik-Sainath/quantum-academy/blob/main/notebooks/01c_probability_born_rule.ipynb" target="_blank" rel="noopener">
@@ -92,39 +152,39 @@ Adjust \(|\alpha|\) (normalization automatically updates \(|\beta|\)) and phases
 
 ---
 
-## 4. Quiz & Coding Challenges
+## 5. Quiz & Coding Challenges
 
 ### Quiz (Click to Reveal Answers)
 
-??? question "1. If a raw state vector is `[1, 2j]`, what are its normalized Born probabilities?"
-    Its squared norm is \(1^2 + |2i|^2 = 1 + 4 = 5\), so normalizing divides by \(\sqrt{5}\). The Born probabilities are \(1/5 = 20\%\) for `0` and \(4/5 = 80\%\) for `1`.
+??? question "1. For \(|\psi\rangle = \sqrt{0.2}|0\rangle + \sqrt{0.8}e^{i\pi/4}|1\rangle\), what is \(\langle\psi|Z|\psi\rangle\)?"
+    \(\mathbb{E}[Z] = (+1)(0.2) + (-1)(0.8) = -0.6\).
 
-??? question "2. Does multiplying \(|+\rangle\) by \(-1 = e^{i\pi}\) change any measurement outcome?"
-    No—multiplying the entire state vector by a constant unit-modulus number is a **global phase**, which disappears when taking \(|\alpha_i|^2\).
+??? question "2. If your simulation has a statistical error of \(\pm 0.04\) at `1,000` shots, approximately how many shots reduce the error to \(\pm 0.01\)?"
+    Cutting error by a factor of `4` requires \(4^2 = 16\times\) as many shots—about **16,000 shots**.
 
-??? question "3. What is the difference between `0.5|0> + 0.5|1>` (Wait: unnormalized) and `(|0> + i|1>)/sqrt(2)`?"
-    The first vector is **not normalized** (\(0.25 + 0.25 = 0.5 \neq 1\)) so it is not a valid quantum state. The second is valid and has Born probabilities `50%` and `50%` (with a relative phase of `i`).
+??? question "3. What is the variance \(\operatorname{Var}(Z)\) of measuring \(Z\) on \(|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)\)?"
+    Since \(Z^2 = I\), \(\mathbb{E}[Z^2] = 1\) and \(\mathbb{E}[Z] = 0\), giving \(\operatorname{Var}(Z) = 1 - 0^2 = 1\) (\(\sigma = 1\)).
 
-??? question "4. If you quadruple the number of shots from `100` to `400`, roughly how much does sampling error shrink?"
-    Because statistical error scales as \(1/\sqrt{N}\), quadrupling shots cuts typical sampling error roughly in **half** (\(\sqrt{4} = 2\)).
+??? question "4. In \(|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)\), if measuring the first qubit yields `0`, what is the post-measurement state of the second qubit?"
+    Only \(c_{00} = 1/\sqrt{2}\) survives (`c01 = 0`), so renormalizing gives \(|0\rangle\) with `100%` certainty.
 
-??? question "5. What is \(\langle + | Z | + \rangle\)?"
-    In \(|+\rangle = (|0\rangle + |1\rangle)/\sqrt{2}\), `0` (eigenvalue `+1`) and `1` (eigenvalue `-1`) each occur `50%` of the time, so the average is \(0.5(+1) + 0.5(-1) = 0\).
+??? question "5. Does adding a global phase \(e^{i\gamma}\) alter \(\langle\psi|M|\psi\rangle\)?"
+    No. \((e^{-i\gamma}\langle\psi|) M (e^{i\gamma}|\psi\rangle) = e^0 \langle\psi|M|\psi\rangle = \langle\psi|M|\psi\rangle\).
 
 ### Coding Challenges
 
-1. **Expectation value simulator:** Run `qc = QuantumCircuit(1, 1); qc.ry(np.pi/4, 0); qc.measure(0, 0)` on `AerSimulator` for 4,000 shots and compare the sample average of `(+1 for '0', -1 for '1')` against the exact formula \(\cos(\pi/4)\).
-2. **Error scaling plot:** Measure `abs(observed_p0 - 0.5)` for a `H|0>` circuit across `shots = [20, 80, 320, 1280, 5120]` and plot it alongside \(1/\sqrt{\text{shots}}\).
+1. **Variance verification:** Compute \(\operatorname{Var}(Z) = \langle\psi|Z^2|\psi\rangle - \langle\psi|Z|\psi\rangle^2\) in NumPy for \(|\psi\rangle = \sqrt{0.2}|0\rangle + \sqrt{0.8}|1\rangle\) and compare with `np.var` over `50,000` simulated shots.
+2. **Partial measurement collapse:** Write a Python function that takes a 2-qubit state `[c00, c01, c10, c11]` and outcome `0` or `1` on the first qubit and returns the normalized 1-qubit post-measurement state.
 
 ---
 
-## 5. Go Deeper *(Optional)*
+## 6. Go Deeper *(Optional)*
 
-- *(Optional)* **[IBM Quantum Learning — Basics of Quantum Information](https://learning.quantum.ibm.com/course/basics-of-quantum-information)**: Detailed coverage of projective measurements and Born probabilities.
-- *(Optional)* **[3Blue1Brown — Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)**: Geometric background for projections and inner products.
+- *(Optional)* **[IBM Quantum Learning — Basics of Quantum Information](https://learning.quantum.ibm.com/course/basics-of-quantum-information)**: Projective measurements and state collapse.
+- *(Optional)* **[3Blue1Brown — Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)**: Geometric intuition behind projections.
 
 ---
 
 ## Next Lesson
 
-Continue to **[Lesson 1.4: Supporting Math](1-4-supporting-math.md)**.
+Continue to **[Lesson 1.4: Supporting Math — Reversibility, Trace & Optimization](1-4-supporting-math.md)**.

@@ -39,25 +39,25 @@ Every concept in this module follows a strict **visual-first sequence**:
 All animations live in `animations/` and can be viewed inline inside each lesson:
 
 1. **Lesson 1.1 — Complex Numbers**
-   - [1. `ComplexPlane`](1-1-complex-numbers.md#1-the-complex-plane) — Plotting \(a + bi\) as a 2-D arrow
-   - [2. `ComplexAddMultiply`](1-1-complex-numbers.md#2-adding-vs-multiplying-complex-numbers) — Tip-to-tail addition vs. scale-and-rotate multiplication
-   - [3. `ConjugateAndModulus`](1-1-complex-numbers.md#3-complex-conjugate-and-modulus-squared) — Reflection across the real axis and \(|z|^2 = z\bar{z}\)
-   - [4. `EulerFormula`](1-1-complex-numbers.md#4-eulers-formula-and-unit-circle-rotations) — Traveling the unit circle to \(e^{i\pi} = -1\)
-   - [5. `PhaseVsMagnitude`](1-1-complex-numbers.md#5-phase-vs-magnitude-why-interference-works) — Constructive vs. destructive interference
+   - [1. `ComplexPlane`](1-1-complex-numbers.md#1-why-does-quantum-computing-need-complex-numbers) — Expanding from 1-D probabilities to the 2-D complex plane
+   - [2. `ComplexAddMultiply`](1-1-complex-numbers.md#2-cartesian-representation-basic-arithmetic) — Tip-to-tail parallelogram addition vs. scale-and-rotate multiplication
+   - [3. `ConjugateAndModulus`](1-1-complex-numbers.md#3-conjugates-modulus-and-division) — Reflection across the real axis and \(|z|^2 = z^*z\)
+   - [4. `EulerFormula`](1-1-complex-numbers.md#4-polar-form-eulers-formula) — Synchronized unit circle and \(\cos\theta, \sin\theta\) waves ending at \(e^{i\pi} = -1\)
+   - [5. `PhaseVsMagnitude`](1-1-complex-numbers.md#5-normalization-global-vs-relative-phase-and-interference) — Live interference probability curve from \(100\%\) to \(0\%\)
 2. **Lesson 1.2 — Linear Algebra**
-   - [6. `VectorsAsStates`](1-2-linear-algebra.md#1-vectors-as-quantum-states) — Unit circle normalization for \(|0\rangle, |1\rangle, \alpha|0\rangle + \beta|1\rangle\)
-   - [7. `InnerProductOverlap`](1-2-linear-algebra.md#2-inner-product-and-projection-overlap) — Projection overlap \(\langle\phi|\psi\rangle\) and orthogonality
-   - [8. `MatrixAsTransformation`](1-2-linear-algebra.md#3-matrices-as-space-transformations) — Grid deformation and Hadamard rotation/reflection
-   - [9. `UnitaryPreservesLength`](1-2-linear-algebra.md#4-unitary-matrices-preserve-probability) — Unit circle preserved vs. non-unitary squash
-   - [10. `EigenvectorsSurviveTransform`](1-2-linear-algebra.md#5-eigenvectors-and-hermitian-observables) — Eigenvectors staying on their span
-   - [11. `TensorProductBuild`](1-2-linear-algebra.md#6-tensor-products-and-exponential-space) — Building \(|0\rangle \otimes |1\rangle\) and \(2^n\) scaling
-   - [12. `EntangledNotAProduct`](1-2-linear-algebra.md#7-entangled-states-cannot-factor) — Why rank-2 matrices cannot factor into single qubits
+   - [6. `VectorsAsStates`](1-2-linear-algebra.md#1-dirac-notation-kets-bras-and-normalized-state-vectors) — Normalizing vectors onto the unit circle
+   - [7. `InnerProductOverlap`](1-2-linear-algebra.md#2-inner-product-vs-outer-product) — Projection overlap \(\langle\phi|\psi\rangle\) and orthogonality
+   - [8. `MatrixAsTransformation`](1-2-linear-algebra.md#3-matrices-as-space-transformations-operator-classes) — 3B1B grid transformation and Hadamard rotation/reflection
+   - [9. `UnitaryPreservesLength`](1-2-linear-algebra.md#3-matrices-as-space-transformations-operator-classes) — Unitary \(H\) preserving all 8 unit vectors vs. non-unitary squash
+   - [10. `EigenvectorsSurviveTransform`](1-2-linear-algebra.md#4-eigenvalues-eigenvectors-the-spectral-theorem) — Eigenvectors staying on their own span lines under Pauli-\(X\)
+   - [11. `TensorProductBuild`](1-2-linear-algebra.md#5-tensor-products-otimes-entanglement-rank) — Kronecker block expansion and \(2^n\) scaling
+   - [12. `EntangledNotAProduct`](1-2-linear-algebra.md#5-tensor-products-otimes-entanglement-rank) — Rank-2 Bell matrix vs. rank-1 separable state
 3. **Lesson 1.3 — Probability & Born Rule**
-   - [13. `BornRuleBars`](1-3-probability-born-rule.md#1-from-amplitudes-to-born-probabilities) — Amplitude arrows to squared-magnitude bars
-   - [14. `ManyShotsConverge`](1-3-probability-born-rule.md#2-shot-convergence-and-the-law-of-large-numbers) — Repeated shots converging to theory
+   - [13. `BornRuleBars`](1-3-probability-born-rule.md#1-the-born-rule-from-amplitudes-to-probabilities) — Geometric squared-length areas summing to `1.00`
+   - [14. `ManyShotsConverge`](1-3-probability-born-rule.md#2-expectation-value-variance-and-1sqrtn-shot-noise) — Repeated shots converging along the \(1/\sqrt{N}\) error curve
 4. **Lesson 1.4 — Supporting Math**
-   - [15. `ReversibleVsIrreversible`](1-4-supporting-math.md#1-reversible-vs-irreversible-computation) — Classical `AND` vs. reversible `CNOT`
-   - [16. `GradientDescentLandscape`](1-4-supporting-math.md#2-cost-landscapes-and-gradient-descent) — Ball rolling down a variational cost curve
+   - [15. `ReversibleVsIrreversible`](1-4-supporting-math.md#2-boolean-algebra-reversible-quantum-oracles) — Classical `AND` vs. reversible `CNOT` and oracle \(U_f\)
+   - [16. `GradientDescentLandscape`](1-4-supporting-math.md#3-trace-properties-gradient-descent-for-variational-algorithms) — Variational gradient descent steering \(|\psi(\theta)\rangle \to |1\rangle\)
 
 ---
 

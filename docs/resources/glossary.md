@@ -110,3 +110,16 @@ Denoted \(\otimes\), the operation that combines smaller quantum state spaces or
 
 ### Unitary {#unitary}
 A square matrix \(U\) whose inverse equals its conjugate transpose (\(U^\dagger U = U U^\dagger = I\)). Unitary transformations preserve vector lengths and total probability, making them the valid quantum gates on closed qubit systems.
+
+
+### Density Operator {#density-operator}
+A positive semidefinite Hermitian matrix \(\rho\) with unit trace (\(\operatorname{Tr}(\rho) = 1\)) that represents any general quantum state, including both pure states (\(\rho = |\psi\rangle\langle\psi|\)) and noisy statistical mixtures.
+
+### Projector {#projector}
+A Hermitian operator \(\Pi\) satisfying \(\Pi^2 = \Pi\), whose eigenvalues are strictly `0` or `1`. A rank-1 projector \(|\psi\rangle\langle\psi|\) projects any state onto the direction of \(|\psi\rangle\).
+
+### Spectral Theorem {#spectral-theorem}
+The theorem stating that any normal matrix (including all Hermitian observables and unitary gates) can be written as a sum of orthogonal projectors weighted by its eigenvalues: \(A = \sum_k \lambda_k |v_k\rangle\langle v_k|\).
+
+### Trace {#trace}
+Written \(\operatorname{Tr}(A)\), the sum of the diagonal entries of a square matrix \(A\). It obeys the cyclic identity \(\operatorname{Tr}(ABC) = \operatorname{Tr}(CAB)\) and gives expectation values via \(\langle\psi|A|\psi\rangle = \operatorname{Tr}(A|\psi\rangle\langle\psi|)\).

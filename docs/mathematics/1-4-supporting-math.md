@@ -1,114 +1,148 @@
-# Lesson 1.4: Supporting Math — Reversibility & Optimization
+# Lesson 1.4: Supporting Math — Binary Indexing, Reversibility, Trace & Gradient Descent
 
 <div class="lesson-meta" markdown>
 
 - **Level:** Beginner
 - **Prerequisites:** [Lesson 1.2: Linear Algebra](1-2-linear-algebra.md), [Lesson 1.3: Probability & the Born Rule](1-3-probability-born-rule.md)
-- **Estimated time:** 30–40 minutes
+- **Estimated time:** 35–45 minutes
 - **Learning objectives:**
-    1. Explain why classical logic gates like `AND` are irreversible while quantum gates must be [reversible](../resources/glossary.md#reversible-gate).
-    2. Show how `CNOT` and `Toffoli` preserve input information via one-to-one permutations.
-    3. Visualize a parameterized quantum cost landscape \(C(\theta)\).
-    4. Describe how **gradient descent** updates a circuit parameter \(\theta \leftarrow \theta - \eta \frac{dC}{d\theta}\) toward a minimum.
-    5. Connect reversible gates and variational optimization to real NISQ algorithms (like VQE and QAOA).
+    1. Index multi-qubit computational basis states in binary from `0` to \(2^n - 1\) and quantify exponential memory scaling.
+    2. Explain why classical gates like `AND` are irreversible while quantum circuits must embed Boolean functions into unitary oracles \(U_f |x\rangle|y\rangle = |x\rangle|y \oplus f(x)\rangle\).
+    3. Use matrix [trace](../resources/glossary.md#trace) identities—cyclic permutation and \(\langle\psi|A|\psi\rangle = \operatorname{Tr}(A|\psi\rangle\langle\psi|)\).
+    4. Describe how **multivariate gradient descent** updates circuit angles \(\theta_k^{(t+1)} = \theta_k^{(t)} - \eta \frac{\partial C}{\partial \theta_k}\) in variational algorithms (VQE / QML).
 
 </div>
 
 ---
 
-## 1. Reversible vs. Irreversible Computation
+## 1. Binary Indexing & Exponential State Space
 
-<div class="qca-video-card">
-  <video controls preload="none" poster="../../assets/animations/1_4_reversible_vs_irreversible.png" aria-label="Animation contrasting many-to-one irreversible AND gate with one-to-one reversible CNOT gate">
-    <source src="../../assets/animations/1_4_reversible_vs_irreversible.mp4" type="video/mp4">
-    Your browser does not support HTML5 video.
-  </video>
-  <p class="qca-video-caption"><strong>Animation 15:</strong> Classical <code>AND</code> erases input history; quantum <code>CNOT</code> maps every input state uniquely so it can always run backward.</p>
-</div>
-
-**Summary / Transcript:** Three distinct inputs (`00`, `01`, `10`) all collapse to `0` through a classical `AND` gate, making it impossible to recover the input from the output alone. By contrast, `CNOT` permutes the four 2-bit strings one-to-one (`00→00`, `01→01`, `10→11`, `11→10`), so applying `CNOT` again cleanly recovers the original input.
-
-??? info "Show the Manim source (`ReversibleVsIrreversible`)"
-    View [`animations/lesson_1_4_supporting.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_4_supporting.py).
-
-**Plain English:** Every unitary matrix \(U\) has an exact inverse \(U^{-1} = U^\dagger\). Because all quantum gates (before measurement) are unitary, **every quantum gate must be reversible**: you can never merge two distinct basis states into one output. Even classical `AND` can be embedded reversibly using a 3-qubit **Toffoli (`CCX`)** gate, which flips a target qubit only when two control qubits are both `1`.
-
-**Math:**
+An \(n\)-qubit register spans \(2^n\) computational basis states indexed by \(n\)-bit binary strings from `0` to \(2^n - 1\):
 
 \[
-\text{CNOT} = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{bmatrix}, \qquad \text{CNOT}^\dagger \cdot \text{CNOT} = I_4
+|0\rangle_2 = |00\rangle, \quad |1\rangle_2 = |01\rangle, \quad |2\rangle_2 = |10\rangle, \quad |3\rangle_2 = |11\rangle
 \]
+
+Every additional qubit **doubles** the state vector's dimension: storing just 50 qubits requires \(2^{50} \approx 1.12 \times 10^{15}\) complex numbers—roughly 18 petabytes of RAM on a classical supercomputer.
 
 ---
 
-## 2. Cost Landscapes and Gradient Descent
+## 2. Boolean Algebra & Reversible Quantum Oracles
 
-<div class="qca-video-card">
-  <video controls preload="none" poster="../../assets/animations/1_4_gradient_descent.png" aria-label="Animation showing a gold ball rolling down a cost curve C(theta) via gradient descent updates">
-    <source src="../../assets/animations/1_4_gradient_descent.mp4" type="video/mp4">
-    Your browser does not support HTML5 video.
-  </video>
-  <p class="qca-video-caption"><strong>Animation 16:</strong> Measuring the local slope \(dC/d\theta\) tells a classical optimizer how to tune quantum gate angles downhill toward the minimum cost.</p>
+<figure class="qca-figure" markdown="1">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.15 — Information-Erasing Classical Gates vs. Reversible Quantum Oracles</span>
+<span class="qca-figure-tag">Visual Intuition</span>
 </div>
+<video controls preload="none" poster="../../assets/animations/1_4_reversible_vs_irreversible.png" aria-label="Animation contrasting irreversible 3-to-1 AND gate with reversible 1-to-1 CNOT and quantum oracle mapping">
+<source src="../../assets/animations/1_4_reversible_vs_irreversible.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption" markdown="1">
 
-**Summary / Transcript:** Starting at \(\theta = -1.35\) on a curved cost landscape \(C(\theta)\), repeated gradient-descent updates \(\theta \leftarrow \theta - \eta \frac{dC}{d\theta}\) step the gold marker smoothly downhill into the valley near \(\theta \approx 0.72\).
+Classical `AND` merges three distinct inputs onto `0` (losing history), whereas unitary quantum gates like `CNOT` and \(U_f\) map inputs 1-to-1 so \(U^\dagger\) always recovers the original state.
 
-??? info "Show the Manim source (`GradientDescentLandscape`)"
-    View [`animations/lesson_1_4_supporting.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_4_supporting.py).
+</figcaption>
+</figure>
 
-**Plain English:** Many near-term (NISQ) quantum algorithms—such as the **Variational Quantum Eigensolver (VQE)**—pair a tunable quantum circuit with a classical optimizer. The quantum circuit executes gates controlled by angles \(\theta\), measures a cost \(C(\theta)\) (such as a molecule's energy), and a classical optimizer nudges \(\theta\) downhill step by step.
+??? note "Transcript & Manim source (`ReversibleVsIrreversible`)"
+    - **Walkthrough:** On top, inputs `00`, `01`, and `10` collapse irreversibly to `0` through `AND`. Below, `CNOT` and reversible oracle \(U_f|x\rangle|y\rangle = |x\rangle|y \oplus f(x)\rangle\) permute all four 2-bit states one-to-one so applying the gate backward recovers the input.
+    - **Source:** [`animations/lesson_1_4_supporting.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_4_supporting.py)
 
-**Math:** At step \(t\) with learning rate \(\eta > 0\):
+Classical `AND` is irreversible because seeing output `0` leaves you unable to tell whether the input was `(0, 0)`, `(0, 1)`, or `(1, 0)`. Because every quantum gate is unitary (\(U^{-1} = U^\dagger\)), **every quantum gate must be [reversible](../resources/glossary.md#reversible-gate)**.
+
+We embed any classical Boolean function \(f(x)\) into a reversible unitary oracle \(U_f\) using an ancilla target qubit and bitwise XOR (\(\oplus\)):
 
 \[
-\theta_{t+1} = \theta_t - \eta \frac{dC}{d\theta}\Big|_{\theta=\theta_t}
+U_f |x\rangle|y\rangle = |x\rangle|y \oplus f(x)\rangle
 \]
 
-!!! tip "Key idea: Why derivatives still matter in quantum computing"
-    Even though quantum circuits don't use backpropagation internally the way neural networks do, classical optimizers rely on derivatives (often measured on quantum hardware using the **parameter-shift rule**) to steer parameterized gates toward optimal solutions.
+Applying \(U_f\) twice restores the target unchanged because \(y \oplus f(x) \oplus f(x) = y\).
+
+---
+
+## 3. Trace Properties & Gradient Descent for Variational Algorithms
+
+<figure class="qca-figure" markdown="1">
+<div class="qca-figure-bar">
+<span class="qca-figure-title">Figure 1.16 — Variational Gradient Descent Rolling Toward Minimum Energy</span>
+<span class="qca-figure-tag">Visual Intuition</span>
+</div>
+<video controls preload="none" poster="../../assets/animations/1_4_gradient_descent.png" aria-label="Synchronized animation showing gradient descent steering parameter theta from 0.5 to pi on C(theta) = cos(theta) while rotating |psi(theta)> to |1>">
+<source src="../../assets/animations/1_4_gradient_descent.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<figcaption class="qca-figcaption" markdown="1">
+
+Following the negative slope \(-dC/d\theta\) moves \(\theta\) from `0.50` to \(\pi\), driving \(C(\theta) = \langle\psi(\theta)|Z|\psi(\theta)\rangle\) to its minimum `-1` at state \(|1\rangle\).
+
+</figcaption>
+</figure>
+
+??? note "Transcript & Manim source (`GradientDescentLandscape`)"
+    - **Walkthrough:** Left: starting at \(\theta = 0.50\) on \(C(\theta) = \cos\theta\), the red tangent slope guides four gradient descent updates down to \(\theta = \pi\) (\(C = -1\)). Right: the synchronized qubit state vector rotates smoothly from near \(|0\rangle\) down to \(|1\rangle\).
+    - **Source:** [`animations/lesson_1_4_supporting.py`](https://github.com/Kowshik-Sainath/quantum-academy/blob/main/animations/lesson_1_4_supporting.py)
+
+### Multivariate Gradient Descent (VQE & QML)
+
+In hybrid variational quantum algorithms, a parameterized circuit \(U(\boldsymbol{\theta})\) prepares \(|\psi(\boldsymbol{\theta})\rangle\) and minimizes an expected energy cost \(C(\boldsymbol{\theta}) = \langle\psi(\boldsymbol{\theta})|H|\psi(\boldsymbol{\theta})\rangle\). A classical optimizer updates parameters using partial derivatives (obtained on hardware via the **parameter-shift rule**):
+
+\[
+\theta_k^{(t+1)} = \theta_k^{(t)} - \eta \frac{\partial C}{\partial \theta_k}
+\]
+
+### Essential Matrix Trace Identities
+
+For any square matrix \(A \in \mathbb{C}^{n \times n}\), the **[trace](../resources/glossary.md#trace)** is the sum of its diagonal elements:
+
+\[
+\operatorname{Tr}(A) = \sum_{k=1}^{n} A_{kk}
+\]
+
+Two identities appear throughout quantum information:
+
+1. **Cyclic property:** \(\operatorname{Tr}(ABC) = \operatorname{Tr}(CAB) = \operatorname{Tr}(BCA)\).
+2. **Expectation value identity:** \(\langle\psi|A|\psi\rangle = \operatorname{Tr}(A|\psi\rangle\langle\psi|)\).
 
 !!! warning "Common misconception"
-    **Myth:** *"Gradient descent on a quantum cost function always finds the global minimum."*  
-    **Reality:** Just like classical non-convex optimization, variational quantum landscapes can contain local minima and flat regions (*barren plateaus*), so initialization and ansatz design matter greatly.
-
-!!! example "Try it"
-    In Python, notice that `C(theta) = (1 + cos(theta)) / 2` equals the probability of measuring `1` after applying `Ry(theta)` to `|0>`. Where is its minimum, and what does a derivative of `0` at \(\theta = \pi\) mean?
+    **Myth:** *"Gradient descent on any quantum circuit cost function always finds the global minimum."*  
+    **Reality:** Variational cost surfaces are typically non-convex and can suffer from local minima or exponentially flat regions (*barren plateaus*), making circuit design and initialization critical.
 
 ---
 
-## 3. Quiz & Coding Challenges
+## 4. Quiz & Coding Challenges
 
 ### Quiz (Click to Reveal Answers)
 
-??? question "1. Why can a classical `AND` gate not be used directly as a quantum gate?"
-    `AND` maps three distinct inputs (`00`, `01`, `10`) to the same output `0`, so it has no inverse and is not unitary.
+??? question "1. Why can a classical `AND` gate not serve directly as a quantum gate?"
+    `AND` maps three distinct 2-bit inputs (`00`, `01`, `10`) to `0`, erasing information so no inverse matrix exists.
 
-??? question "2. How do we implement `AND` reversibly on a quantum computer?"
-    Using the 3-qubit **Toffoli (`CCX`)** gate initialized with target qubit `|0>`: `(a, b, 0) → (a, b, a AND b)`. Keeping `a` and `b` makes the mapping one-to-one and unitary.
+??? question "2. How does \(U_f|x\rangle|y\rangle = |x\rangle|y \oplus f(x)\rangle\) stay reversible?"
+    Keeping input register \(|x\rangle\) intact ensures distinct inputs map to distinct outputs, and applying \(U_f\) a second time cancels \(f(x)\) via XOR (`U_f² = I`).
 
-??? question "3. In \(\theta_{t+1} = \theta_t - \eta \frac{dC}{d\theta}\), what happens if the learning rate \(\eta\) is too large?"
-    The parameter can overshoot the minimum and bounce wildly up the opposite wall instead of converging smoothly.
+??? question "3. How does \(\langle\psi|A|\psi\rangle\) rewrite using the matrix trace?"
+    \(\langle\psi|A|\psi\rangle = \operatorname{Tr}(A|\psi\rangle\langle\psi|)\), which generalizes directly to mixed-state density operators \(\operatorname{Tr}(A\rho)\).
 
-??? question "4. What is the inverse of the `CNOT` gate?"
-    `CNOT` itself! Applying `CNOT` twice returns every basis state to its starting value (`CNOT² = I`).
+??? question "4. What happens if the gradient-descent learning rate \(\eta\) is too large?"
+    Updates overshoot the valley and can oscillate or diverge instead of settling at the minimum.
 
-??? question "5. Why do variational quantum algorithms combine quantum hardware with a classical optimizer?"
-    The quantum processor prepares parameterized states and estimates cost expectation values, while a classical computer updates the parameters \(\theta\) across iterations.
+??? question "5. Roughly how many complex amplitudes describe a 50-qubit state?"
+    \(2^{50} \approx 1.12 \times 10^{15}\) complex numbers.
 
 ### Coding Challenges
 
-1. **Toffoli truth table check:** Write a Python script using NumPy or Qiskit to construct the \(8 \times 8\) Toffoli (`CCX`) permutation matrix and verify `CCX @ CCX == np.eye(8)` and `is_unitary(CCX)`.
-2. **1-D gradient descent in Python:** Minimize `C(theta) = (theta - 0.9)**2 + 0.4 + 0.25 * np.sin(3 * theta)` starting from `theta = -1.35` using a finite-difference derivative `(C(theta + eps) - C(theta - eps)) / (2 * eps)` and `eta = 0.1` for 25 steps.
+1. **Trace expectation identity:** For `psi = normalize([1, 2j])` and `Z = [[1, 0], [0, -1]]`, verify in NumPy that `(psi.conj().T @ Z @ psi)[0, 0]` equals `np.trace(Z @ (psi @ psi.conj().T))`.
+2. **Gradient descent warmup:** Define \(|\psi(\theta)\rangle = [\cos(\theta/2), \sin(\theta/2)]^T\) and minimize \(C(\theta) = \langle\psi(\theta)|Z|\psi(\theta)\rangle\) starting from \(\theta = 0.5\) using finite differences and gradient descent; confirm \(\theta \to \pi\) and \(\langle Z\rangle \to -1\).
 
 ---
 
-## 4. Go Deeper *(Optional)*
+## 5. Go Deeper *(Optional)*
 
-- *(Optional)* **[Manim Community Documentation](https://docs.manim.community/)**: Learn how `Axes.plot` and `ValueTracker` animate calculus concepts.
-- *(Optional)* **[IBM Quantum Documentation](https://quantum.cloud.ibm.com/docs)**: Explore parameterized circuits and variational workflows in Qiskit.
+- *(Optional)* **[Manim Community Documentation](https://docs.manim.community/)**: Official guide to `Axes`, `ValueTracker`, and dynamic tangent lines.
+- *(Optional)* **[IBM Quantum Documentation](https://quantum.cloud.ibm.com/docs)**: Parameterized circuits and variational estimators in Qiskit.
 
 ---
 
 ## Next Lesson
 
-Put all of Module 1 together in **[Lesson 1.5: Project — QuantumMathToolkit](1-5-project-quantum-math-toolkit.md)**.
+Put all of Module 1 into practice in **[Lesson 1.5: Project — Building `QuantumMathToolkit`](1-5-project-quantum-math-toolkit.md)**.
