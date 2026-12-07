@@ -149,5 +149,4 @@ Verify that `expectation_value(state, observable)` returns real values for Hermi
 
 ## Next Module
 
-!!! info "Module 2 — Coming Soon"
-    **Module 2: Multi-Qubit Circuits, Tensor Products & Entanglement** is planned next. Check the [Learning Path](../index.md#learning-path) or browse the [Glossary](../resources/glossary.md).
+Ready to see **why** nature uses complex amplitudes, unitaries, and projective measurements? Continue to **[Module 2: Introduction to Quantum Mechanics](../quantum-foundations/module-2-overview.md)**!

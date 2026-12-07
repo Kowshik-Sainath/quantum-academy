@@ -60,6 +60,12 @@ extra_javascript:
   - javascripts/widgets/phase-interference-widget.js
   - javascripts/widgets/matrix-playground.js
   - javascripts/widgets/born-rule-widget.js
+  - javascripts/widgets/physics-core.js
+  - javascripts/widgets/double-slit-explorer.js
+  - javascripts/widgets/polarizer-lab.js
+  - javascripts/widgets/mach-zehnder-lab.js
+  - javascripts/widgets/stern-gerlach-builder.js
+  - javascripts/widgets/uncertainty-tunnelling-lab.js
 
 extra_css:
   - stylesheets/extra.css
@@ -77,6 +83,16 @@ nav:
       - "1.3 Probability & the Born Rule": mathematics/1-3-probability-born-rule.md
       - "1.4 Supporting Math": mathematics/1-4-supporting-math.md
       - "1.5 Project: QuantumMathToolkit": mathematics/1-5-project-quantum-math-toolkit.md
+  - Quantum Foundations:
+      - "Module 2: Overview": quantum-foundations/module-2-overview.md
+      - "2.1 Classical vs. Quantum": quantum-foundations/2-1-classical-vs-quantum.md
+      - "2.2 Double-Slit Interference": quantum-foundations/2-2-double-slit-interference.md
+      - "2.3 Polarization & Interferometers": quantum-foundations/2-3-polarization-and-interferometers.md
+      - "2.4 Stern-Gerlach & Measurement": quantum-foundations/2-4-stern-gerlach-and-measurement.md
+      - "2.5 Uncertainty & Tunnelling": quantum-foundations/2-5-uncertainty-and-tunnelling.md
+      - "2.6 Project: Interference Simulator": quantum-foundations/2-6-project-interference-simulator.md
+      - "Decoherence Preview": quantum-foundations/decoherence-preview.md
+      - "Module 2 Recap & Map": quantum-foundations/module-2-recap.md
   - Resources:
       - Interactive Tools: resources/tools.md
       - Glossary: resources/glossary.md

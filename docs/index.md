@@ -39,7 +39,7 @@ An open-source, hands-on quantum computing course that takes Python programmers 
 | :--- | :--- | :--- | :--- |
 | **Module 0** | Orientation: Bits, Qubits, Interference & the Quantum Landscape | <span class="status-badge status-available">Available</span> | [Start Module 0](getting-started/module-0-orientation.md) |
 | **Module 1** | Mathematics Required for Quantum Computing (Visual-First) | <span class="status-badge status-available">Available</span> | [Start Module 1](mathematics/module-1-overview.md) |
-| **Module 2** | Multi-Qubit Circuits, Tensor Products & Entanglement | <span class="status-badge status-planned">Planned</span> | *Coming soon* |
+| **Module 2** | Introduction to Quantum Mechanics (Visual-First) | <span class="status-badge status-available">Available</span> | [Start Module 2](quantum-foundations/module-2-overview.md) |
 | **Module 3** | Quantum Measurement, Phase Kickback & Oracles | <span class="status-badge status-planned">Planned</span> | *Coming soon* |
 | **Module 4** | Foundational Algorithms: Deutsch–Jozsa & Grover's Search | <span class="status-badge status-planned">Planned</span> | *Coming soon* |
 | **Module 5** | Quantum Fourier Transform, Phase Estimation & Shor's Algorithm | <span class="status-badge status-planned">Planned</span> | *Coming soon* |

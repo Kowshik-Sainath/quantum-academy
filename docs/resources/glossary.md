@@ -1,6 +1,6 @@
 # Glossary
 
-Quick, beginner-friendly definitions for key terms introduced in **Module 0** and **Module 1**.
+Quick, beginner-friendly definitions for key terms introduced in **Module 0**, **Module 1**, and **Module 2**.
 
 ---
 
@@ -123,3 +123,61 @@ The theorem stating that any normal matrix (including all Hermitian observables 
 
 ### Trace {#trace}
 Written \(\operatorname{Tr}(A)\), the sum of the diagonal entries of a square matrix \(A\). It obeys the cyclic identity \(\operatorname{Tr}(ABC) = \operatorname{Tr}(CAB)\) and gives expectation values via \(\langle\psi|A|\psi\rangle = \operatorname{Tr}(A|\psi\rangle\langle\psi|)\).
+
+---
+
+## Module 2 Terms
+
+### Beam Splitter {#beam-splitter}
+A partially silvered mirror that splits an incoming photon amplitude equally across two output paths, acting physically like a Hadamard gate \(H\) on path states.
+
+### Bloch Sphere {#bloch-sphere}
+A 3-D unit sphere representing all pure single-qubit states. Orthogonal spin states (`|+Z⟩` and `|-Z⟩`) sit `180°` apart on opposite poles (`|0⟩` and `|1⟩`), so a physical tilt \(\alpha\) corresponds to Hilbert-space angle \(\alpha/2\).
+
+### Constructive Interference {#constructive-interference}
+Wave or amplitude addition where two or more paths arrive in phase (aligned complex arrows), increasing total amplitude and boosting detection probability beyond the classical sum.
+
+### Destructive Interference {#destructive-interference}
+Wave or amplitude addition where paths arrive out of phase (opposing complex arrows), reducing or completely cancelling detection probability even when multiple paths remain open.
+
+### Eigenstate {#eigenstate}
+A special quantum state \(|u_i\rangle\) of an observable for which measuring that observable always produces the definite eigenvalue outcome with `100%` certainty and zero spread.
+
+### Evanescent Wave {#evanescent-wave}
+An exponentially decaying quantum wave \(e^{-\kappa x}\) inside a classically forbidden potential barrier (\(E < V_0\)) that allows particles to tunnel across thin barriers.
+
+### Fraunhofer Diffraction {#fraunhofer-diffraction}
+Far-field wave diffraction (`L ≫ d, a`) where finite slit width `a` imposes a single-slit \(\operatorname{sinc}^2(ax / (\lambda L))\) envelope over double-slit interference fringes.
+
+### Fringe Spacing {#fringe-spacing}
+The distance \(\Delta x \approx \lambda L / d\) between consecutive bright interference maxima on a distant screen of distance \(L\) behind slits separated by \(d\) illuminated at wavelength \(\lambda\).
+
+### Heisenberg Uncertainty Principle {#heisenberg-uncertainty-principle}
+The fundamental Fourier wave inequality \(\Delta x\,\Delta p \ge \hbar / 2\): squeezing a particle's position wave packet narrower necessarily spreads its momentum spectrum wider, regardless of measurement hardware.
+
+### Josephson Junction {#josephson-junction}
+A superconducting circuit element formed by two superconductors separated by a roughly `1–2 nm` insulating oxide barrier (`Al–AlOx–Al`), through which Cooper pairs tunnel coherently to create addressable qubit states.
+
+### Mach-Zehnder Interferometer {#mach-zehnder-interferometer}
+A tabletop two-path optical interferometer using two 50/50 beam splitters and a phase shifter \(\varphi\), directly implementing the single-qubit circuit `H · P(φ) · H`.
+
+### Malus's Law {#maluss-law}
+The rule \(I = I_0 \cos^2\theta\) giving the fraction of linearly polarized light transmitted through a polarizer rotated by physical angle \(\theta\) relative to the incoming polarization.
+
+### Non-Commuting Observables {#non-commuting-observables}
+A pair of physical measurements (such as spin along `Z` and spin along `X`) that share no common eigenstates, so measuring one resets prior certainty about the other.
+
+### Polarizer {#polarizer}
+An optical filter that projects photon polarization onto a chosen axis angle \(\theta\), passing amplitude \(\cos(\Delta\theta)\) and re-preparing surviving photons along \(\theta\).
+
+### Quantum Tunnelling {#quantum-tunnelling}
+The phenomenon in which a quantum wave passes through a potential barrier higher than its classical kinetic energy (`E < V₀`) with probability decaying exponentially with barrier width.
+
+### Stern-Gerlach Experiment {#stern-gerlach-experiment}
+The landmark 1922 magnetic-deflection experiment proving that silver-atom spin angular momentum along any chosen axis takes only two discrete values (`+Z` and `-Z`).
+
+### Visibility {#visibility}
+Fringe contrast \(V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} \in [0, 1]\) quantifying quantum interference strength; `V = 1` represents full coherence and `V = 0` represents complete which-path distinguishability.
+
+### Wave Packet {#wave-packet}
+A spatially localized quantum state constructed by superposing a continuous band of wavelengths/momenta (`Δk`) that reinforce inside a packet width `Δx` and cancel outside it.
