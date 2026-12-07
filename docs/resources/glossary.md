@@ -1,6 +1,6 @@
 # Glossary
 
-Quick, beginner-friendly definitions for every key term introduced in **Module 0**.
+Quick, beginner-friendly definitions for key terms introduced in **Module 0** and **Module 1**.
 
 ---
 
@@ -54,3 +54,59 @@ A single execution and measurement of a quantum circuit. Because quantum measure
 
 ### Superposition {#superposition}
 The quantum-mechanical property allowing a qubit (or multi-qubit register) to exist in a linear combination of multiple basis states simultaneously, such as \(\alpha|0\rangle + \beta|1\rangle\), with complex probability amplitudes \(\alpha\) and \(\beta\) satisfying \(|\alpha|^2 + |\beta|^2 = 1\).
+
+
+---
+
+## Module 1 Terms
+
+### Born Rule {#born-rule}
+The fundamental rule connecting quantum amplitudes to lab measurements: for a normalized state \(|\psi\rangle = \sum_i \alpha_i |i\rangle\), the probability of measuring basis state \(|i\rangle\) is \(P(i) = |\alpha_i|^2\).
+
+### Bra {#bra}
+Written as \(\langle\psi|\), a bra is the conjugate-transpose row vector corresponding to a ket \(|\psi\rangle\): if \(|\psi\rangle = \begin{bmatrix} \alpha \\ \beta \end{bmatrix}\), then \(\langle\psi| = \begin{bmatrix} \bar{\alpha} & \bar{\beta} \end{bmatrix}\).
+
+### Conjugate (Complex Conjugate) {#conjugate}
+Denoted \(\bar{z}\) or \(z^*\), the complex conjugate of \(z = a + bi\) flips the sign of the imaginary part to \(a - bi\). Geometrically, it reflects \(z\) across the real axis so that \(z\bar{z} = |z|^2\) is purely real.
+
+### Eigenvalue {#eigenvalue}
+A scalar \(\lambda\) associated with a nonzero eigenvector \(|v\rangle\) such that \(A|v\rangle = \lambda|v\rangle\). Hermitian observables always have real eigenvalues (possible measurement results), while unitary gates always have eigenvalues with modulus \(|\lambda| = 1\).
+
+### Expectation Value {#expectation-value}
+Written \(\langle O \rangle = \langle\psi|O|\psi\rangle\), the theoretical average outcome you obtain if you prepare \(|\psi\rangle\) and measure observable \(O\) over infinitely many shots.
+
+### Global Phase {#global-phase}
+An overall factor \(e^{i\gamma}\) multiplying an entire quantum state vector \(|\psi\rangle\). Because \(|e^{i\gamma}\alpha_i|^2 = |\alpha_i|^2\), global phase has no observable effect on any measurement.
+
+### Hermitian {#hermitian}
+A square matrix \(H\) equal to its own conjugate transpose (\(H = H^\dagger\)). Hermitian matrices represent measurable physical observables and always have real eigenvalues.
+
+### Inner Product {#inner-product}
+Written \(\langle\phi|\psi\rangle\), the dot product between a bra \(\langle\phi|\) and a ket \(|\psi\rangle\) equal to \(\sum_i \bar{\phi}_i \psi_i\). It measures overlap between two quantum states; when \(\langle\phi|\psi\rangle = 0\), the states are orthogonal.
+
+### Ket {#ket}
+Written as \(|\psi\rangle\), a ket denotes a column vector representing a quantum state in Dirac notation (for example, \(|0\rangle = [1, 0]^T\) and \(|1\rangle = [0, 1]^T\)).
+
+### Modulus {#modulus}
+Written \(|z|\), the length (magnitude) of a complex number \(z = a + bi\), equal to \(\sqrt{a^2 + b^2}\). The squared modulus \(|z|^2\) gives the Born-rule probability.
+
+### Normalization {#normalization}
+The requirement that the squared moduli of a quantum state's amplitudes sum to `1` (\(\sum_i |\alpha_i|^2 = 1\)), ensuring total probability equals `100%`.
+
+### Outer Product {#outer-product}
+Written \(|\psi\rangle\langle\phi|\), the matrix formed by multiplying a column vector (ket) on the left by a row vector (bra) on the right. For example, \(|0\rangle\langle 0| = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}\) is a projection matrix.
+
+### Phase {#phase}
+The angle \(\theta\) of a complex number \(z = r e^{i\theta}\) in the complex plane. While global phase is unobservable, **relative phase** between amplitudes drives constructive and destructive quantum interference.
+
+### Relative Phase {#relative-phase}
+The phase difference between distinct basis-state amplitudes within the same superposition (such as the minus sign in \(|-\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle)\)), which determines how paths interfere when subsequent gates act.
+
+### Reversible Gate {#reversible-gate}
+A logic or quantum operation whose input can always be uniquely recovered from its output (a one-to-one mapping). Every unitary quantum gate (such as `X`, `H`, or `CNOT`) is reversible with inverse \(U^\dagger\).
+
+### Tensor Product {#tensor-product}
+Denoted \(\otimes\), the operation that combines smaller quantum state spaces or operators into a larger composite system (for example, \(|0\rangle \otimes |1\rangle = |01\rangle\)), causing state-vector dimension to grow as \(2^n\) for \(n\) qubits.
+
+### Unitary {#unitary}
+A square matrix \(U\) whose inverse equals its conjugate transpose (\(U^\dagger U = U U^\dagger = I\)). Unitary transformations preserve vector lengths and total probability, making them the valid quantum gates on closed qubit systems.

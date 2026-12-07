@@ -358,5 +358,4 @@ If you would like extra reading or background beyond Module 0:
 
 ## Next Module
 
-!!! info "Module 1 — Coming Soon"
-    **Module 1: Single-Qubit States, Bloch Sphere & Pauli/Hadamard Gates** is currently planned and will be added next. Check the [Learning Path](../index.md#learning-path) for upcoming modules, or explore the [Glossary](../resources/glossary.md) and [Interactive Tools](../resources/tools.md) in the meantime.
+Ready to see *why* complex phases, rotations, and matrices make quantum interference work? Continue to **[Module 1: Mathematics Required for Quantum Computing](../mathematics/module-1-overview.md)**.
