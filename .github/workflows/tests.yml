@@ -40,4 +40,6 @@ jobs:
           node-version: "20"
 
       - name: Run widget math unit tests
-        run: node tests/test_widgets.mjs
+        run: |
+          node tests/test_widgets.mjs
+          node tests/test_physics_widgets.mjs
