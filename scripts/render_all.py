@@ -1,4 +1,4 @@
-"""Render all Module 1 Manim animations to compressed MP4 + poster PNG assets."""
+"""Render course Manim animations (Module 1 & Module 2) to compressed MP4 + poster PNG assets."""
 
 from __future__ import annotations
 
@@ -30,6 +30,25 @@ SCENES: list[tuple[str, str, str]] = [
     ("animations/lesson_1_3_probability.py", "ManyShotsConverge", "1_3_many_shots_converge"),
     ("animations/lesson_1_4_supporting.py", "ReversibleVsIrreversible", "1_4_reversible_vs_irreversible"),
     ("animations/lesson_1_4_supporting.py", "GradientDescentLandscape", "1_4_gradient_descent"),
+    # Module 2: Introduction to Quantum Mechanics
+    ("animations/lesson_2_1.py", "ProbabilityVsAmplitude", "2_1_probability_vs_amplitude"),
+    ("animations/lesson_2_1.py", "CoinInterference", "2_1_coin_interference"),
+    ("animations/lesson_2_1.py", "PhaseCancelsPaths", "2_1_phase_cancels_paths"),
+    ("animations/lesson_2_2.py", "ClassicalPellets", "2_2_classical_pellets"),
+    ("animations/lesson_2_2.py", "WaveInterference", "2_2_wave_interference"),
+    ("animations/lesson_2_2.py", "SingleParticleBuildup", "2_2_single_particle_buildup"),
+    ("animations/lesson_2_2.py", "WhichPathErasure", "2_2_which_path_erasure"),
+    ("animations/lesson_2_3.py", "MalusProjection", "2_3_malus_projection"),
+    ("animations/lesson_2_3.py", "ThreePolarizers", "2_3_three_polarizers"),
+    ("animations/lesson_2_3.py", "MachZehnderOpen", "2_3_mach_zehnder_open"),
+    ("animations/lesson_2_3.py", "MachZehnderBlocked", "2_3_mach_zehnder_blocked"),
+    ("animations/lesson_2_4.py", "SternGerlachDiscrete", "2_4_stern_gerlach_discrete"),
+    ("animations/lesson_2_4.py", "SequentialSGErasesZ", "2_4_sequential_sg_erases_z"),
+    ("animations/lesson_2_4.py", "EigenstatesAndProjectors", "2_4_eigenstates_and_projectors"),
+    ("animations/lesson_2_5.py", "FourierUncertainty", "2_5_fourier_uncertainty"),
+    ("animations/lesson_2_5.py", "WavepacketVsEigenstate", "2_5_gaussian_wavepacket_vs_eigenstate"),
+    ("animations/lesson_2_5.py", "QuantumTunnelling", "2_5_quantum_tunnelling"),
+    ("animations/lesson_2_5.py", "HardwareTunnellingAndSuperposition", "2_5_hardware_and_superposition_preview"),
 ]
 
 
@@ -57,7 +76,7 @@ def main() -> None:
 
     env = os.environ.copy()
     env["PATH"] = ffmpeg_dir + os.pathsep + env.get("PATH", "")
-    env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = str(ROOT) + os.pathsep + str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
 
     manim_exe = Path(sys.executable).parent / ("manim.exe" if os.name == "nt" else "manim")
     quality_flags = ["-ql"] if args.preview else ["-qm", "--fps", "30"]
@@ -65,7 +84,12 @@ def main() -> None:
 
     total_bytes = 0
     for rel_file, scene_cls, slug in SCENES:
-        if args.only and args.only.lower() not in slug.lower() and args.only.lower() not in scene_cls.lower():
+        if (
+            args.only
+            and args.only.lower() not in slug.lower()
+            and args.only.lower() not in scene_cls.lower()
+            and args.only.lower() not in rel_file.lower()
+        ):
             continue
 
         print(f"\n=== Rendering {scene_cls} -> {slug}.mp4 ===")

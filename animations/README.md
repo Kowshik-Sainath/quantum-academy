@@ -1,6 +1,6 @@
-# Module 1 Manim Animations
+# Course Manim Animations (Modules 1 & 2)
 
-All course animations are built with **Manim Community Edition** using a shared colorblind-safe palette (`animations/theme.py`) and Pango Unicode text (`Text`) so contributors do **not** need a multi-gigabyte LaTeX installation.
+All course animations are built with **Manim Community Edition** using a shared colorblind-safe palette (`animations/theme.py`) and Pango Unicode text (`Text`) so contributors do **not** need a multi-gigabyte LaTeX installation. Module 1 (`animations/lesson_1_*.py`) and Module 2 (`animations/lesson_2_*.py`) share this pipeline.
 
 ## Setup
 
@@ -38,10 +38,11 @@ Run the helper script from the repository root to render every Module 1 scene, o
 python scripts/render_all.py
 ```
 
-For quick draft previews (`480p15`):
+For quick draft previews (`480p15`), or to render only Module 2 scenes (`2_`):
 
 ```bash
 python scripts/render_all.py --preview
+python scripts/render_all.py --only 2_
 ```
 
 ## Adding a New Animation
